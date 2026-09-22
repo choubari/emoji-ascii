@@ -1,0 +1,23 @@
+{
+  "name": "@choubari/emoji-ascii",
+  "version": "0.1.0",
+  "description": "Turn emoji into ASCII art. Zero dependencies, runs in the browser and in Node.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./browser": { "types": "./dist/browser.d.ts", "default": "./dist/browser.js" }
+  },
+  "keywords": ["emoji", "ascii", "ascii-art", "canvas", "text-art"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test --experimental-strip-types test/*.test.ts"
+  },
+  "devDependencies": { "typescript": "^5.7.3" },
+  "publishConfig": { "access": "public" }
+}
