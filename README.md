@@ -89,6 +89,15 @@ pnpm test               # core unit tests
 pnpm --filter @choubari/emoji-ascii-web dev
 ```
 
+### Baking art into another project
+
+To use the art somewhere without adding a dependency, generate a standalone
+TypeScript module — no canvas, no network, no runtime cost:
+
+```bash
+node scripts/bake.mjs ./ascii-emoji.ts 👀 ✨ 📦 --columns 48
+```
+
 ### The demo site
 
 `apps/web` is a static Vite build with no server. It ships a prebuilt search
