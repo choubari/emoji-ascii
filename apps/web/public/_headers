@@ -1,0 +1,11 @@
+# Hashed filenames never change contents, so they can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The index changes only when Twemoji or the dataset does; revalidate daily.
+/emoji-index.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

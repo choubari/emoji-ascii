@@ -1,0 +1,8 @@
+# Cloudflare Pages
+#   Build command:        pnpm install && pnpm build
+#   Build output directory: apps/web/dist
+#
+# The web app imports the workspace packages, so `pnpm build` at the root must
+# run first — the filtered build above does that via workspace dependencies.
+name = "emoji-ascii"
+pages_build_output_dir = "apps/web/dist"

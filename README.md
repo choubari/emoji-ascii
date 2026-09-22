@@ -15,6 +15,7 @@ Turn emoji into ASCII art — in the browser, in Node, or baked into your build.
 | [`@choubari/emoji-ascii`](packages/core) | The engine. Pixels in, characters out. Zero dependencies, no DOM required. |
 | [`@choubari/emoji-ascii-react`](packages/react) | `<EmojiAscii>`, `<AsciiArtView>`, `useEmojiAscii`. |
 | [`@choubari/emoji-ascii-cli`](packages/cli) | `emoji-ascii` on the command line, and the way to pre-bake art at build time. |
+| [`apps/web`](apps/web) | The demo site: search, tune, copy. Deploys to Cloudflare Pages. |
 
 The core knows nothing about emoji fonts, canvases or React — it takes RGBA
 pixels. Everything else is a rasterizer feeding it. That is what lets the same
@@ -83,14 +84,36 @@ font instead.
 
 ```bash
 pnpm install
-pnpm build
-pnpm test
+pnpm build              # packages, then the web app, in dependency order
+pnpm test               # core unit tests
+pnpm --filter @choubari/emoji-ascii-web dev
 ```
+
+### The demo site
+
+`apps/web` is a static Vite build with no server. It ships a prebuilt search
+index of 1,749 emoji — every entry filtered against the SVGs Twemoji actually
+ships, so the site can never offer art it cannot render. Regenerate it when
+Twemoji moves:
+
+```bash
+pnpm --filter @choubari/emoji-ascii-web index
+```
+
+Every setting lives in the URL, so any result is a shareable link:
+`/?e=📦&c=100&r=blocks&col=original`.
+
+**Cloudflare Pages**
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm install && pnpm build` |
+| Output directory | `apps/web/dist` |
 
 ## Roadmap
 
 - [x] Static emoji → ASCII, mono and original color
-- [ ] Web app: search by name or emoji, tune, copy
+- [x] Web app: search by name or emoji, tune, copy
 - [ ] `<ASCIIAnimation>` over a folder of frames
 - [ ] 3D
 
