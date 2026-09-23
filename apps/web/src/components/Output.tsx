@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AsciiArtView } from '@choubari/emoji-ascii-react';
-import type { AsciiArt } from '@choubari/emoji-ascii';
+import { AsciiArtView } from 'emoji-ascii/react';
+import type { AsciiArt } from 'emoji-ascii';
 
 export interface OutputProps {
   emoji: string;

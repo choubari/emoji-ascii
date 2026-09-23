@@ -76,8 +76,11 @@ export function rasterToAscii(raster: Raster, options: AsciiOptions = {}): Ascii
         }
       }
 
+      // `a === 0` is checked separately: with `alphaThreshold` at 0 the
+      // coverage test passes, and dividing the color sums by zero would put
+      // NaN through the ramp lookup and out as the string "undefined".
       const coverage = a / n;
-      if (coverage < alphaThreshold) {
+      if (a === 0 || coverage < alphaThreshold) {
         line.push({ char: chars[0]! });
         text += chars[0];
         continue;

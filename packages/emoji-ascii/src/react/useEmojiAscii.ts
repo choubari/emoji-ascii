@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { rasterToAscii, withQuality } from '@choubari/emoji-ascii';
-import { rasterizeEmoji, type RasterizeOptions } from '@choubari/emoji-ascii/browser';
-import type { AsciiArt, AsciiOptions, QualityPreset } from '@choubari/emoji-ascii';
+import { rasterToAscii, withQuality } from '../index.js';
+import { rasterizeEmoji, type RasterizeOptions } from '../browser.js';
+import type { AsciiArt, AsciiOptions, QualityPreset } from '../index.js';
 
 export interface UseEmojiAsciiOptions extends AsciiOptions, RasterizeOptions {
   /** Shorthand for a sensible `columns` + `ramp` pair. @default 'balanced' */

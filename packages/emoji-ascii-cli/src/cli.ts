@@ -8,8 +8,8 @@ import {
   toAnsi,
   toHtml,
   withQuality,
-} from '@choubari/emoji-ascii';
-import type { AsciiOptions, ColorMode, QualityPreset } from '@choubari/emoji-ascii';
+} from 'emoji-ascii';
+import type { AsciiOptions, ColorMode, QualityPreset } from 'emoji-ascii';
 import { rasterizeEmoji } from './rasterize.js';
 
 const FORMATS = ['text', 'ansi', 'json', 'html'] as const;

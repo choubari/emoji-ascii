@@ -37,6 +37,23 @@ export function toHtml(art: AsciiArt): string {
 
 const ESC = '';
 
+/**
+ * `#rgb` and `#rrggbb` both to three channels. CSS understands the short form,
+ * terminals do not — parsing `fff` as a single number yields rgb(0, 15, 255).
+ */
+function toChannels(hex: string): [number, number, number] {
+  const digits = hex.slice(1);
+  const full =
+    digits.length === 3
+      ? digits
+          .split('')
+          .map((d) => d + d)
+          .join('')
+      : digits;
+  const n = parseInt(full, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
 /** Render with 24-bit terminal color escapes. */
 export function toAnsi(art: AsciiArt): string {
   const RESET = `${ESC}[0m`;
@@ -49,8 +66,8 @@ export function toAnsi(art: AsciiArt): string {
           if (current) out += RESET;
           current = cell.color;
           if (current) {
-            const n = parseInt(current.slice(1), 16);
-            out += `${ESC}[38;2;${(n >> 16) & 255};${(n >> 8) & 255};${n & 255}m`;
+            const [r, g, b] = toChannels(current);
+            out += `${ESC}[38;2;${r};${g};${b}m`;
           }
         }
         out += cell.char;
