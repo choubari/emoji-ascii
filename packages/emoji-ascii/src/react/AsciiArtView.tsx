@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react';
-import type { AsciiArt, Cell } from '@choubari/emoji-ascii';
+import type { AsciiArt, Cell } from '../index.js';
 
 export interface AsciiArtViewProps {
   art: AsciiArt;

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useEmojiAscii } from '@choubari/emoji-ascii-react';
+import { useEmojiAscii } from 'emoji-ascii/react';
 import { Controls } from './components/Controls';
 import { EmojiPicker } from './components/EmojiPicker';
 import { Output } from './components/Output';

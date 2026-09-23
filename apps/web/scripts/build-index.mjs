@@ -11,7 +11,7 @@ import { writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TWEMOJI_VERSION, twemojiCodepoints } from '@choubari/emoji-ascii';
+import { TWEMOJI_VERSION, twemojiCodepoints } from 'emoji-ascii';
 
 const require = createRequire(import.meta.url);
 const byEmoji = require('unicode-emoji-json/data-by-emoji.json');

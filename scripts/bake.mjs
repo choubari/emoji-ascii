@@ -13,8 +13,8 @@
  */
 import { writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
-import { rasterToAscii } from '../packages/core/dist/index.js';
-import { rasterizeEmoji } from '../packages/cli/dist/rasterize.js';
+import { rasterToAscii } from '../packages/emoji-ascii/dist/index.js';
+import { rasterizeEmoji } from '../packages/emoji-ascii-cli/dist/rasterize.js';
 
 const { values, positionals } = parseArgs({
   args: process.argv.slice(2),

@@ -1,4 +1,4 @@
-import type { AsciiOptions, ColorMode } from '@choubari/emoji-ascii';
+import type { AsciiOptions, ColorMode } from 'emoji-ascii';
 
 export interface Settings {
   emoji: string;

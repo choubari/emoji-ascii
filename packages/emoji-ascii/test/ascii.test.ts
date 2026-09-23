@@ -99,11 +99,38 @@ test('ansi opens a truecolor escape and always resets', () => {
   assert.equal(toAnsi(art), `${ESC}[38;2;255;128;0m@${ESC}[0m`);
 });
 
-test('twemoji drops the variation selector but keeps keycap sequences', () => {
+// Every filename below was read off the Twemoji 16.0.1 asset listing, not inferred.
+test('twemoji drops the variation selector unless the sequence has a ZWJ', () => {
   assert.equal(twemojiCodepoints('\u{1f440}'), '1f440');
   assert.equal(twemojiCodepoints('\u{1f6e0}️'), '1f6e0');
   assert.equal(twemojiCodepoints('⚡️'), '26a1');
-  assert.equal(twemojiCodepoints('1️⃣'), '31-fe0f-20e3');
+  assert.equal(twemojiCodepoints('❤️'), '2764');
+  // Keycap: no ZWJ, so the selector goes.
+  assert.equal(twemojiCodepoints('1️⃣'), '31-20e3');
+  // ZWJ sequences: the selector is part of the name and must survive.
+  assert.equal(twemojiCodepoints('🏳️‍🌈'), '1f3f3-fe0f-200d-1f308');
+  assert.equal(twemojiCodepoints('👨‍👩‍👧'), '1f468-200d-1f469-200d-1f467');
+});
+
+test('a fully transparent cell stays blank even with the alpha gate wide open', () => {
+  const blank = { width: 2, height: 2, data: new Uint8ClampedArray(16) };
+  const art = rasterToAscii(blank, {
+    columns: 2,
+    charAspect: 1,
+    alphaThreshold: 0,
+    color: 'original',
+  });
+  assert.equal(art.text, '\n');
+  assert.deepEqual(art.cells[0], [{ char: ' ' }, { char: ' ' }]);
+});
+
+test('ansi expands short hex, which terminals cannot parse', () => {
+  const art = rasterToAscii(raster(['9']), {
+    columns: 1,
+    charAspect: 1,
+    color: { mono: '#fff' },
+  });
+  assert.equal(toAnsi(art), `${ESC}[38;2;255;255;255m@${ESC}[0m`);
 });
 
 test('invalid input is rejected loudly', () => {

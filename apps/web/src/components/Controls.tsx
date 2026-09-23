@@ -1,4 +1,4 @@
-import { RAMPS } from '@choubari/emoji-ascii';
+import { RAMPS } from 'emoji-ascii';
 import { COLUMN_RANGE, DEFAULTS, type Settings } from '../settings';
 
 /** Named tones offered next to the "original colors" option. */
