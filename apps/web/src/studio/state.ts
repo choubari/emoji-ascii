@@ -56,6 +56,18 @@ export const DEFAULTS: Studio = {
   stage: 'dark',
 };
 
+/**
+ * What a first visit shows, with no settings in the URL: a rocket flying
+ * through stars. Links that carry settings (gallery, shared links) start from
+ * the plain DEFAULTS instead, so they show exactly what they describe.
+ */
+export const FIRST_VISIT: Studio = {
+  ...DEFAULTS,
+  emoji: '🚀',
+  columns: 76,
+  effects: ['fly', 'trail', 'stars'],
+};
+
 /** Library defaults for the studio's fields, for "only show what changed". */
 export const LIBRARY_DEFAULTS: Partial<Studio> = { ...DEFAULTS, color: 'none' };
 
@@ -105,6 +117,9 @@ export function toQuery(s: Studio): string {
 /** Parse a URL query defensively: a hand-edited link must never crash the page. */
 export function fromQuery(search: string): Studio {
   const params = new URLSearchParams(search);
+  if ([...params.keys()].length === 0) {
+    return { ...FIRST_VISIT, effects: [...FIRST_VISIT.effects], background: [...FIRST_VISIT.background] };
+  }
   const s: Studio = { ...DEFAULTS, effects: [...DEFAULTS.effects], background: [...DEFAULTS.background] };
   const get = (key: keyof Studio) => params.get(KEYS[key]);
   const num = (key: keyof Studio, lo: number, hi: number) => {
