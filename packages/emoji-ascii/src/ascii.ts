@@ -311,15 +311,53 @@ function mask(values: Float32Array) {
  * silhouette have no color of their own, so they borrow their neighbours'.
  */
 /**
- * On a light background (`invert`), pale colors vanish: a yellow face on a
- * cream page. Darken any color brighter than mid-grey just enough to read.
+ * On a light page, pale colors vanish (a yellow face on white) and simply
+ * scaling them darker turns them muddy (yellow becomes olive). Instead, in
+ * HSL: lower the lightness only as far as needed to read, keep or raise the
+ * saturation, and turn yellows slightly toward amber, the way a printed
+ * yellow looks on paper.
  */
 function readableOnLight(r: number, g: number, b: number): [number, number, number] {
-  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  const max = 0.5;
-  if (lum <= max) return [r, g, b];
-  const k = max / lum;
-  return [r * k, g * k, b * k];
+  const R = r / 255;
+  const G = g / 255;
+  const B = b / 255;
+  const max = Math.max(R, G, B);
+  const min = Math.min(R, G, B);
+  let l = (max + min) / 2;
+  const d = max - min;
+  let sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  let h = 0;
+  if (d !== 0) {
+    if (max === R) h = ((G - B) / d + 6) % 6;
+    else if (max === G) h = (B - R) / d + 2;
+    else h = (R - G) / d + 4;
+    h *= 60;
+  }
+  // Perceived brightness decides whether the color needs darkening at all.
+  const lum = 0.2126 * R + 0.7152 * G + 0.0722 * B;
+  if (lum <= 0.45) return [r, g, b];
+  // Greys stay grey; colors keep their punch.
+  if (sat > 0.15) {
+    sat = Math.min(1, Math.max(sat, 0.8));
+    // Yellows (45°-70°) read as olive when dark; warm them toward amber.
+    if (h > 40 && h < 70) h = 40 + (h - 40) * 0.35;
+  }
+  const toRgb = (light: number): [number, number, number] => {
+    const c = (1 - Math.abs(2 * light - 1)) * sat;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = light - c / 2;
+    const [r1, g1, b1] =
+      h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return [(r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255];
+  };
+  // Step the lightness down, same hue and saturation, until the color is
+  // dark enough to read against a light page.
+  let rgb = toRgb(l);
+  while (l > 0.15 && (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 > 0.42) {
+    l -= 0.02;
+    rgb = toRgb(l);
+  }
+  return rgb;
 }
 
 function cellColors(field: Field, onLight = false): (string | undefined)[] {
