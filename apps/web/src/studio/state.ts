@@ -58,14 +58,15 @@ export const DEFAULTS: Studio = {
 
 /**
  * What a first visit shows, with no settings in the URL: a rocket flying
- * through stars. Links that carry settings (gallery, shared links) start from
+ * over the live Stars background. Links that carry settings (gallery, shared links) start from
  * the plain DEFAULTS instead, so they show exactly what they describe.
  */
 export const FIRST_VISIT: Studio = {
   ...DEFAULTS,
   emoji: '🚀',
   columns: 76,
-  effects: ['fly', 'trail', 'stars'],
+  effects: ['fly', 'trail'],
+  background: ['stars'],
 };
 
 /** Library defaults for the studio's fields, for "only show what changed". */
