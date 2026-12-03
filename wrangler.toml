@@ -1,8 +1,5 @@
-# Cloudflare Pages
-#   Build command:        pnpm install && pnpm build
-#   Build output directory: apps/web/dist
-#
-# The web app imports the workspace packages, so `pnpm build` at the root must
-# run first — the filtered build above does that via workspace dependencies.
+# Cloudflare Pages project for the studio. Deploys run from GitHub Actions
+# (.github/workflows/deploy.yml): `pnpm build`, then
+# `wrangler pages deploy apps/web/dist`. No dashboard build settings needed.
 name = "emoji-ascii"
 pages_build_output_dir = "apps/web/dist"
