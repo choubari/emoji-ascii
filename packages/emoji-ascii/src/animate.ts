@@ -411,7 +411,16 @@ export function resolveEffects(effect: AnimationOptions['effect'] = 'float'): Se
  * up front, so playback is just swapping strings. Most code wants
  * `emojiToAnimation`, which loads the emoji first.
  */
-export function animateRaster(raster: Raster, options: AnimationOptions = {}): AsciiAnimation {
+export function animateRaster(
+  raster: Raster,
+  options: AnimationOptions = {},
+  /**
+   * Render only frames `from` (inclusive) to `to` (exclusive) of the loop.
+   * Frames are identical to a full render's, so slices rendered in parallel
+   * (one per worker) can be concatenated.
+   */
+  range?: { from: number; to: number },
+): AsciiAnimation {
   const { effect = 'float', frames = 40, fps = 16, intensity = 1, direction = 45, seed = 1, ...ascii } = options;
   resolveOptions(ascii);
   if (!(fps > 0)) throw new Error('`fps` must be positive');
@@ -432,13 +441,16 @@ export function animateRaster(raster: Raster, options: AnimationOptions = {}): A
     ? fitZoom(source, phases.map((t) => motionWarp(effects, t, k, direction)), 1.25 / o.columns, 1.25 / rows)
     : 1;
   const out: AsciiArt[] = [];
-  for (let f = 0; f < count; f++) {
+  const from = Math.max(0, Math.min(count, Math.floor(range?.from ?? 0)));
+  const to = Math.max(from, Math.min(count, Math.ceil(range?.to ?? count)));
+  for (let f = from; f < to; f++) {
     const t = phases[f]!;
     const field = still ?? prepareField(source, ascii, motionWarp(effects, t, k, direction, zoom));
     const light = lightModifier(effects, t, k, direction, zoom);
     out.push(cellEffects(renderField(field, ascii, light), effects, f, count, k, seed));
   }
-  return { fps, columns: out[0]!.columns, rows: out[0]!.rows, frames: out };
+  const size = out[0] ?? renderField(still ?? prepareField(source, ascii, motionWarp(effects, 0, k, direction, zoom)), ascii);
+  return { fps, columns: size.columns, rows: size.rows, frames: out };
 }
 
 /**

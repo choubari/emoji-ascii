@@ -314,6 +314,17 @@ test('no motion effect ever crops the emoji, even at full intensity', () => {
   }
 });
 
+test('slices of a loop match the full render, for parallel rendering', () => {
+  const opts = { columns: 20, effect: ['wave', 'sparkle'] as const, frames: 9 };
+  const full = animationToText(animateRaster(disc, { ...opts, effect: [...opts.effect] })).frames;
+  const parts = [
+    [0, 3],
+    [3, 7],
+    [7, 9],
+  ].flatMap(([from, to]) => animationToText(animateRaster(disc, { ...opts, effect: [...opts.effect] }, { from: from!, to: to! })).frames);
+  assert.deepEqual(parts, full);
+});
+
 test('a loop is seamless: one period on, motion returns to the start', () => {
   const a = animateRaster(disc, { columns: 20, effect: 'float', frames: 8 });
   const b = animateRaster(disc, { columns: 20, effect: 'float', frames: 16 });

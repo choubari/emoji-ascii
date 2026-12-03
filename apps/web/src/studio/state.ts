@@ -24,7 +24,7 @@ export interface Studio {
   direction: number;
   background: Background[];
   scale: number;
-  /** Preview background. Light also turns on `invert` in the output. */
+  /** Preview background. Light also inverts single-color art. */
   stage: 'dark' | 'light';
 }
 
@@ -160,8 +160,11 @@ export function toOptions(s: Studio): AnimationOptions {
     depth: s.depth,
     sharpness: s.sharpness,
     rotate: s.rotate,
-    // A light background needs dark parts drawn dense: invert follows it.
-    invert: s.stage === 'light',
+    // On a light background, single-color art needs its dark parts drawn
+    // dense (invert). Full-color art keeps its shading; the library darkens
+    // pale colors instead.
+    invert: s.stage === 'light' && s.color !== 'original',
+    onLight: s.stage === 'light',
     // Braille is pure on/off dots: without dithering it loses all shading.
     dither: s.mode === 'braille' && s.dither === 'none' ? 'atkinson' : s.dither,
     color: s.color === 'original' ? 'original' : 'none',

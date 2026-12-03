@@ -19,7 +19,7 @@ const MANIFEST = new URL('../apps/web/src/gallery.json', import.meta.url);
 /** The curated set. `query` is the studio link that reproduces each one. */
 const ITEMS = [
   { id: 'rocket', title: 'Rocket launch', emoji: '🚀', options: { effect: ['fly', 'trail', 'stars'] }, query: 'fx=fly+trail+stars' },
-  { id: 'morocco', title: 'Waving flag', emoji: '🇲🇦', options: { effect: 'wave' }, query: 'fx=wave' },
+  { id: 'morocco', title: 'Waving flag, high resolution', emoji: '🇲🇦', options: { effect: 'wave', columns: 80 }, query: 'fx=wave&c=80' },
   { id: 'heart', title: 'Heartbeat', emoji: '❤️', options: { effect: ['pulse', 'sparkle'] }, query: 'fx=pulse+sparkle' },
   { id: 'gem', title: 'Shimmer', emoji: '💎', options: { effect: 'shimmer' }, query: 'fx=shimmer' },
   { id: 'coin', title: 'Coin flip', emoji: '🪙', options: { effect: 'spin' }, query: 'fx=spin' },
@@ -29,7 +29,7 @@ const ITEMS = [
   { id: 'robot', title: 'Glitch', emoji: '🤖', options: { effect: 'glitch' }, query: 'fx=glitch' },
   { id: 'wave', title: 'Hello', emoji: '👋', options: { effect: 'wobble' }, query: 'fx=wobble' },
   { id: 'cat', title: 'Braille', emoji: '🐱', options: { mode: 'braille', columns: 64 }, query: 'm=braille' },
-  { id: 'outline', title: 'Line drawing', emoji: '🐼', options: { fill: 0.15, edges: 1, depth: 0, detail: 1 }, query: 'f=0.15&ed=1&dp=0&d=1' },
+  { id: 'tree', title: 'High resolution', emoji: '🌳', options: { columns: 80 }, query: 'c=80' },
 ];
 
 const FONT = 10;

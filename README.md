@@ -20,12 +20,12 @@
     <td align="center"><code>effect: ['pulse', 'sparkle']</code></td>
   </tr>
   <tr>
-    <td><img src="apps/web/public/gallery/outline.svg" alt="🐼 as a line drawing, in ASCII" width="260"></td>
+    <td><img src="apps/web/public/gallery/tree.svg" alt="🌳 at high resolution, in ASCII" width="260"></td>
     <td><img src="apps/web/public/gallery/coin.svg" alt="🪙 spinning, in ASCII" width="260"></td>
     <td><img src="apps/web/public/gallery/cat.svg" alt="🐱 in braille characters" width="260"></td>
   </tr>
   <tr>
-    <td align="center"><code>fill: 0.15, edges: 1</code></td>
+    <td align="center"><code>columns: 80</code></td>
     <td align="center"><code>effect: 'spin'</code></td>
     <td align="center"><code>mode: 'braille'</code></td>
   </tr>
@@ -107,6 +107,10 @@ pnpm crash-test   # every emoji, ~10 minutes
 The studio is deployed by Cloudflare (Workers Builds): a preview for every pull request, production on merge to `main`.
 
 Contributions are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Using an AI assistant? Point it at [AGENTS.md](./AGENTS.md) and [llms.txt](https://ascii.choubari.com/llms.txt).
+
+## Author
+
+Made by [Kawtar Choubari](https://choubari.com).
 
 ## License
 

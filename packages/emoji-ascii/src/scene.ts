@@ -109,17 +109,25 @@ export async function mountEmojiScene(container: HTMLElement, initial: SceneOpti
     typeof matchMedia === 'function' &&
     matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function measure() {
+  /**
+   * Measure the font and the box. Returns false while the container is not
+   * laid out (hidden, detached, zero-sized): nothing sensible can be drawn
+   * yet, and a zero glyph width would make the emoji infinitely wide.
+   */
+  function measure(): boolean {
     const probe = document.createElement('span');
     probe.textContent = 'M'.repeat(40);
     probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit';
     fgLayer.append(probe);
-    charW = probe.getBoundingClientRect().width / 40;
+    const w = probe.getBoundingClientRect().width / 40;
     probe.remove();
-    lineH = parseFloat(getComputedStyle(fgLayer).lineHeight) || charW * 2;
     const rect = container.getBoundingClientRect();
+    if (!(w > 0) || !(rect.width > 0) || !(rect.height > 0)) return false;
+    charW = w;
+    lineH = parseFloat(getComputedStyle(fgLayer).lineHeight) || charW * 2;
     cols = Math.max(8, Math.min(options.maxColumns ?? 220, Math.floor(rect.width / charW)));
     rows = Math.max(4, Math.floor(rect.height / lineH));
+    return true;
   }
 
   async function buildSubject() {
@@ -186,8 +194,9 @@ export async function mountEmojiScene(container: HTMLElement, initial: SceneOpti
           continue;
         }
         let v = 0;
-        // Slow interference bands; they peak around 0.5 so they actually show.
-        if (bg.has('waves')) v += 0.5 * Math.sin(0.16 * x + 0.6 * t) * Math.cos(0.3 * y - 0.4 * t);
+        // Slow diagonal swells, gently modulated along their length, so
+        // they read as moving water rather than a grid of blobs.
+        if (bg.has('waves')) v += 0.34 * Math.sin(0.09 * x + 0.21 * y - 0.7 * t) * (0.65 + 0.35 * Math.sin(0.04 * x - 0.3 * t));
         if (bg.has('ripple')) {
           const dx = x - pointer.x;
           const dy = (y - pointer.y) * (lineH / charW);
@@ -248,7 +257,8 @@ export async function mountEmojiScene(container: HTMLElement, initial: SceneOpti
   }
 
   async function rebuild() {
-    measure();
+    // Not laid out yet: the ResizeObserver calls back once it is.
+    if (!measure()) return;
     await buildSubject();
     if (!raf) draw(performance.now());
   }

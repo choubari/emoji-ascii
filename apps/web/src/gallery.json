@@ -14,11 +14,12 @@
   },
   {
     "id": "morocco",
-    "title": "Waving flag",
+    "title": "Waving flag, high resolution",
     "emoji": "🇲🇦",
-    "query": "e=%F0%9F%87%B2%F0%9F%87%A6&fx=wave",
+    "query": "e=%F0%9F%87%B2%F0%9F%87%A6&fx=wave&c=80",
     "options": {
-      "effect": "wave"
+      "effect": "wave",
+      "columns": 80
     }
   },
   {
@@ -110,15 +111,12 @@
     }
   },
   {
-    "id": "outline",
-    "title": "Line drawing",
-    "emoji": "🐼",
-    "query": "e=%F0%9F%90%BC&f=0.15&ed=1&dp=0&d=1",
+    "id": "tree",
+    "title": "High resolution",
+    "emoji": "🌳",
+    "query": "e=%F0%9F%8C%B3&c=80",
     "options": {
-      "fill": 0.15,
-      "edges": 1,
-      "depth": 0,
-      "detail": 1
+      "columns": 80
     }
   }
 ]

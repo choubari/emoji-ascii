@@ -4,7 +4,7 @@ import { Controls } from './Controls';
 import { EmojiBrowser } from './EmojiBrowser';
 import { Stage } from './Stage';
 import { fromQuery, isAnimated, isScene, toOptions, toQuery, type Studio as State } from './state';
-import { useRender } from './useRender';
+import { prewarm, useRender } from './useRender';
 
 type Panel = 'emoji' | 'style' | 'motion' | 'code';
 const PANELS: { id: Panel; label: string }[] = [
@@ -23,6 +23,7 @@ export function Studio() {
 
   useEffect(() => {
     document.title = 'emoji-ascii — turn emoji into ASCII art';
+    prewarm();
   }, []);
 
   // The URL is the state: every result is a shareable link. `replace`, so

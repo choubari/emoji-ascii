@@ -32,6 +32,9 @@ export function Gallery() {
           </li>
         ))}
       </ul>
+      <p className="gallery-credit">
+        Made by <a href="https://choubari.com">Kawtar Choubari</a> · <a href="https://github.com/choubari/emoji-ascii">Open source on GitHub</a>
+      </p>
     </div>
   );
 }

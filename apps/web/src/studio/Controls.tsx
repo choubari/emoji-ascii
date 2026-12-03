@@ -9,7 +9,7 @@ export const LOOKS: { id: string; label: string; patch: Partial<Studio> }[] = [
   {
     id: 'hero',
     label: 'Hero',
-    patch: { effects: ['fly', 'trail'], background: ['stars', 'waves', 'ripple'], ramp: 'soft', scale: 0.85 },
+    patch: { effects: ['fly', 'trail'], background: ['stars', 'ripple'], ramp: 'soft', scale: 0.85 },
   },
   { id: 'outline', label: 'Outline', patch: { fill: 0, edges: 1, charset: 'lines', depth: 0, columns: 80 } },
   { id: 'braille', label: 'Braille', patch: { mode: 'braille', columns: 80 } },
@@ -134,11 +134,13 @@ export function Controls({ studio: s, onChange }: { studio: Studio; onChange: (p
           <button
             type="button"
             className="swatch swatch-original"
-            aria-label="Original emoji colors"
-            title="Original emoji colors"
+            aria-label="The emoji's own colors"
+            title="The emoji's own colors"
             aria-pressed={s.color === 'original'}
             onClick={() => onChange({ color: 'original' })}
-          />
+          >
+            <span aria-hidden>{s.emoji}</span>
+          </button>
           {SWATCHES.map((c) => (
             <button
               key={c}
@@ -160,7 +162,7 @@ export function Controls({ studio: s, onChange }: { studio: Studio; onChange: (p
             />
           </label>
         </div>
-        <p className="hint">The first swatch keeps the emoji's own colors. The preview's ☀ button switches to a light background.</p>
+        <p className="hint">The emoji swatch keeps its own colors; the others draw it in one color.</p>
       </Section>
 
       <Section
