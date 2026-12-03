@@ -47,26 +47,18 @@ Node 20+ and pnpm 10 (`corepack enable` gives you the right pnpm).
 
 ## Deploying the studio
 
-GitHub Actions builds and deploys on every push
-([`deploy.yml`](./.github/workflows/deploy.yml)): `main` goes to production,
-any other branch to its own preview URL, printed on the workflow run. Nothing
-needs to be built locally.
+Cloudflare Pages is connected to this repository through its GitHub
+integration: every pull request gets a preview link, and merging to `main`
+deploys to production. Nothing is built locally and no deploy workflow is
+needed (the site is static).
 
-One-time setup (maintainers):
+Project settings, for reference (Workers & Pages → `emoji-ascii` → Settings):
 
-1. **Cloudflare API token** — Cloudflare dashboard → *My Profile* → *API
-   Tokens* → *Create Token* → *Create Custom Token*, permission
-   **Account · Cloudflare Pages · Edit**, limited to your account.
-2. **Account ID** — shown on the dashboard home, in the right-hand column
-   (or in the URL: `dash.cloudflare.com/<account-id>`).
-3. **GitHub secrets** — repository *Settings* → *Secrets and variables* →
-   *Actions* → add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-4. Re-run the latest **Deploy** workflow (or push). The first run creates the
-   `emoji-ascii` Pages project.
-5. **Custom domain** — Cloudflare → *Workers & Pages* → `emoji-ascii` →
-   *Custom domains* → add `emoji.choubari.com`, then create the CNAME it
-   shows (`emoji` → `emoji-ascii.pages.dev`) wherever `choubari.com`'s DNS
-   lives.
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm build` |
+| Build output directory | `apps/web/dist` |
+| Environment variables | `NODE_VERSION=22`, `PNPM_VERSION=10.19.0` |
 
 ## Releasing
 
