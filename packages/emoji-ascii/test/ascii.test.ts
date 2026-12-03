@@ -162,6 +162,32 @@ test('braille packs 2x4 dots per character', () => {
   assert.equal(left.text, '⡇');
 });
 
+test('braille lines keep every character the same width', () => {
+  // A ring: rows have blank cells before and between the dots.
+  const ring = shape(64, 64, (u, v) => {
+    const d = Math.hypot(u - 0.5, v - 0.5);
+    return d < 0.45 && d > 0.3;
+  });
+  const art = rasterToAscii(ring, { columns: 16, mode: 'braille', edges: 0 });
+  assert.equal(art.blank, '\u2800');
+  // No ASCII spaces inside a line: browsers may draw braille wider than a space.
+  for (const line of art.text.split('\n')) assert.ok(!line.includes(' '), JSON.stringify(line));
+  assert.ok(toHtml(art).includes('\u2800'));
+});
+
+test('original colors stay readable on a light background', () => {
+  // A pale yellow, bright enough to vanish on cream, dim enough to be drawn inverted.
+  const pale = { width: 4, height: 4, data: new Uint8ClampedArray(64).map((_, i) => [210, 200, 90, 255][i % 4]!) };
+  const lum = (hex: string) => {
+    const n = parseInt(hex.slice(1), 16);
+    return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  };
+  const dark = rasterToAscii(pale, { ...PLAIN, columns: 2, color: 'original' }).cells[0]![0]!.color!;
+  const light = rasterToAscii(pale, { ...PLAIN, columns: 2, color: 'original', invert: true }).cells[0]![0]!.color!;
+  assert.ok(lum(dark) > 0.7, 'unchanged on dark');
+  assert.ok(lum(light) <= 0.51, `darkened on light, got ${light}`);
+});
+
 test('quadrants pack 2x2 blocks per character', () => {
   const top = rasterToAscii(shape(16, 32, (u, v) => v < 0.5), {
     columns: 1,

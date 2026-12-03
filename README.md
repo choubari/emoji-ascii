@@ -20,12 +20,12 @@
     <td align="center"><code>effect: ['pulse', 'sparkle']</code></td>
   </tr>
   <tr>
-    <td><img src="apps/web/public/gallery/fox.svg" alt="🦊 as a line drawing, in ASCII" width="260"></td>
+    <td><img src="apps/web/public/gallery/outline.svg" alt="🐼 as a line drawing, in ASCII" width="260"></td>
     <td><img src="apps/web/public/gallery/coin.svg" alt="🪙 spinning, in ASCII" width="260"></td>
     <td><img src="apps/web/public/gallery/cat.svg" alt="🐱 in braille characters" width="260"></td>
   </tr>
   <tr>
-    <td align="center"><code>fill: 0, charset: 'lines'</code></td>
+    <td align="center"><code>fill: 0.15, edges: 1</code></td>
     <td align="center"><code>effect: 'spin'</code></td>
     <td align="center"><code>mode: 'braille'</code></td>
   </tr>

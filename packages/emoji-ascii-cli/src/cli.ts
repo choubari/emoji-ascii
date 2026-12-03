@@ -51,8 +51,8 @@ Options
 
 Animation
   -a, --animate <fx>    Comma-separated: ${EFFECTS.join(', ')}
-      --frames <n>      Frames per loop                             (default: 48)
-      --fps <n>         Playback rate                               (default: 24)
+      --frames <n>      Frames per loop                             (default: 40)
+      --fps <n>         Playback rate                               (default: 16)
       --intensity <n>   Effect strength                             (default: 1)
       --direction <deg> Heading for fly and trail, 90 = up          (default: 45)
   In a terminal the animation plays until Ctrl-C. With --format json it is

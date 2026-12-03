@@ -186,17 +186,18 @@ export async function mountEmojiScene(container: HTMLElement, initial: SceneOpti
           continue;
         }
         let v = 0;
-        if (bg.has('waves')) v += 0.12 * Math.sin(0.16 * x + 0.6 * t) * Math.cos(0.3 * y - 0.4 * t);
+        // Slow interference bands; they peak around 0.5 so they actually show.
+        if (bg.has('waves')) v += 0.5 * Math.sin(0.16 * x + 0.6 * t) * Math.cos(0.3 * y - 0.4 * t);
         if (bg.has('ripple')) {
           const dx = x - pointer.x;
           const dy = (y - pointer.y) * (lineH / charW);
           const d = Math.sqrt(dx * dx + dy * dy);
-          const age = Math.min(1, (now - pointer.at) / 2500);
+          const age = Math.min(1, (now - pointer.at) / 4000);
           v += Math.max(0, 1 - d / 38) * Math.sin(0.5 * d - 4.5 * t) * (1 - age);
         }
         v *= intensity;
         if (v > 0.16) {
-          bgText += ramp[Math.max(1, Math.min(steps, Math.floor(v * steps * 0.8)))];
+          bgText += ramp[Math.max(1, Math.min(steps, Math.floor(v * steps)))];
         } else if (bg.has('stars')) {
           const h = hash(x, y);
           const twinkle = 0.5 + 0.5 * Math.sin(t * (1 + h * 2) + h * 40);

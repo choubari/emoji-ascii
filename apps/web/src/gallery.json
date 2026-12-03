@@ -34,6 +34,15 @@
     }
   },
   {
+    "id": "gem",
+    "title": "Shimmer",
+    "emoji": "💎",
+    "query": "e=%F0%9F%92%8E&fx=shimmer",
+    "options": {
+      "effect": "shimmer"
+    }
+  },
+  {
     "id": "coin",
     "title": "Coin flip",
     "emoji": "🪙",
@@ -43,15 +52,12 @@
     }
   },
   {
-    "id": "fox",
-    "title": "Line drawing",
-    "emoji": "🦊",
-    "query": "e=%F0%9F%A6%8A&cs=lines&f=0&ed=1&dp=0",
+    "id": "balloon",
+    "title": "Floating",
+    "emoji": "🎈",
+    "query": "e=%F0%9F%8E%88&fx=float",
     "options": {
-      "fill": 0,
-      "edges": 1,
-      "charset": "lines",
-      "depth": 0
+      "effect": "float"
     }
   },
   {
@@ -67,6 +73,15 @@
     }
   },
   {
+    "id": "gift",
+    "title": "Reveal",
+    "emoji": "🎁",
+    "query": "e=%F0%9F%8E%81&fx=reveal",
+    "options": {
+      "effect": "reveal"
+    }
+  },
+  {
     "id": "robot",
     "title": "Glitch",
     "emoji": "🤖",
@@ -76,13 +91,12 @@
     }
   },
   {
-    "id": "earth",
-    "title": "Spinning globe",
-    "emoji": "🌍",
-    "query": "e=%F0%9F%8C%8D&fx=spin&m=quadrants",
+    "id": "wave",
+    "title": "Hello",
+    "emoji": "👋",
+    "query": "e=%F0%9F%91%8B&fx=wobble",
     "options": {
-      "effect": "spin",
-      "mode": "quadrants"
+      "effect": "wobble"
     }
   },
   {
@@ -96,30 +110,15 @@
     }
   },
   {
-    "id": "gem",
-    "title": "Shimmer",
-    "emoji": "💎",
-    "query": "e=%F0%9F%92%8E&fx=shimmer",
+    "id": "outline",
+    "title": "Line drawing",
+    "emoji": "🐼",
+    "query": "e=%F0%9F%90%BC&f=0.15&ed=1&dp=0&d=1",
     "options": {
-      "effect": "shimmer"
-    }
-  },
-  {
-    "id": "wave",
-    "title": "Hello",
-    "emoji": "👋",
-    "query": "e=%F0%9F%91%8B&fx=wobble",
-    "options": {
-      "effect": "wobble"
-    }
-  },
-  {
-    "id": "ghost",
-    "title": "Reveal",
-    "emoji": "👻",
-    "query": "e=%F0%9F%91%BB&fx=reveal",
-    "options": {
-      "effect": "reveal"
+      "fill": 0.15,
+      "edges": 1,
+      "depth": 0,
+      "detail": 1
     }
   }
 ]

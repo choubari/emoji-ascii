@@ -1,4 +1,4 @@
-import { prepareField, renderField, resolveOptions, rowsForColumns, type DensityModifier } from './ascii.js';
+import { prepareField, renderField, resolveOptions, rowsForColumns, trimEnd, type DensityModifier } from './ascii.js';
 import { shrinkRaster, type Field, type Warp } from './field.js';
 import { toHtml } from './render.js';
 import type { AsciiArt, AsciiOptions, Raster } from './types.js';
@@ -52,9 +52,9 @@ export const EFFECT_INFO: Record<Effect, string> = {
 export interface AnimationOptions extends AsciiOptions {
   /** One effect or several, applied together. @default 'float' */
   effect?: Effect | Effect[];
-  /** Frames in one loop. More frames: smoother and longer. @default 48 */
+  /** Frames in one loop. More frames: smoother and longer. @default 40 */
   frames?: number;
-  /** Playback rate the frames are designed for. @default 24 */
+  /** Playback rate. With the default 40 frames, a 2.5 s loop. @default 16 */
   fps?: number;
   /** Scales every effect's strength, 0-2. @default 1 */
   intensity?: number;
@@ -382,12 +382,15 @@ function cellEffects(
     });
   }
 
-  return {
+  const empty = art.blank ?? ' ';
+  const out: AsciiArt = {
     columns,
     rows,
     cells,
-    text: cells.map((row) => row.map((c) => c.char).join('').replace(/\s+$/, '')).join('\n'),
+    text: cells.map((row) => trimEnd(row.map((c) => (c.char === ' ' ? empty : c.char)).join(''), empty)).join('\n'),
   };
+  if (art.blank) out.blank = art.blank;
+  return out;
 }
 
 // --- Assembly -----------------------------------------------------------------
@@ -409,7 +412,7 @@ export function resolveEffects(effect: AnimationOptions['effect'] = 'float'): Se
  * `emojiToAnimation`, which loads the emoji first.
  */
 export function animateRaster(raster: Raster, options: AnimationOptions = {}): AsciiAnimation {
-  const { effect = 'float', frames = 48, fps = 24, intensity = 1, direction = 45, seed = 1, ...ascii } = options;
+  const { effect = 'float', frames = 40, fps = 16, intensity = 1, direction = 45, seed = 1, ...ascii } = options;
   resolveOptions(ascii);
   if (!(fps > 0)) throw new Error('`fps` must be positive');
   const effects = resolveEffects(effect);

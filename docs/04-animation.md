@@ -47,8 +47,8 @@ Effects combine: `['fly', 'trail', 'stars']`, `['pulse', 'sparkle']`,
 | Option | Default | |
 | --- | --- | --- |
 | `effect` | `'float'` | One effect or an array. |
-| `frames` | `48` | Frames in one loop. More is smoother and longer. |
-| `fps` | `24` | Playback rate. |
+| `frames` | `40` | Frames in one loop. More is smoother and longer. |
+| `fps` | `16` | Playback rate. 40 frames at 16 fps is a 2.5 s loop. |
 | `intensity` | `1` | Strength of every effect, 0–2. |
 | `direction` | `45` | Heading for `fly` and `trail`, in degrees: 0 is right, 90 is up. 45 suits emoji drawn flying up-right, like 🚀. |
 | `seed` | `1` | Changes the random pattern of `sparkle`, `stars` and `glitch`. |

@@ -202,6 +202,15 @@ function pool(d: Float32Array, w: number, h: number, bx: number, by: number) {
 }
 
 const QUADRANTS = ' ▘▝▀▖▌▞▛▗▚▐▜▄▙▟█';
+/** Blank braille pattern: as wide as every other braille character. */
+export const BRAILLE_BLANK = '\u2800';
+
+/** Drop trailing blanks (spaces, or the mode's own blank). */
+export function trimEnd(line: string, blank = ' '): string {
+  let end = line.length;
+  while (end > 0 && (line[end - 1] === ' ' || line[end - 1] === blank)) end--;
+  return line.slice(0, end);
+}
 // Braille dot bits by (column, row) inside the 2×4 cell.
 const BRAILLE_BITS = [
   [0x01, 0x08],
@@ -300,7 +309,19 @@ function mask(values: Float32Array) {
  * Alpha-weighted mean color per cell. Outline cells that sit just outside the
  * silhouette have no color of their own, so they borrow their neighbours'.
  */
-function cellColors(field: Field): (string | undefined)[] {
+/**
+ * On a light background (`invert`), pale colors vanish: a yellow face on a
+ * cream page. Darken any color brighter than mid-grey just enough to read.
+ */
+function readableOnLight(r: number, g: number, b: number): [number, number, number] {
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  const max = 0.5;
+  if (lum <= max) return [r, g, b];
+  const k = max / lum;
+  return [r * k, g * k, b * k];
+}
+
+function cellColors(field: Field, onLight = false): (string | undefined)[] {
   const { cols, rows, gx, gy, w, alpha, r, g, b } = field;
   const sums = new Float32Array(cols * rows * 4);
   for (let cy = 0; cy < rows; cy++) {
@@ -337,7 +358,12 @@ function cellColors(field: Field): (string | undefined)[] {
           }
         }
       }
-      out[cy * cols + cx] = sa > 0 ? toHex(sr / sa, sg / sa, sb / sa) : undefined;
+      if (sa <= 0) {
+        out[cy * cols + cx] = undefined;
+        continue;
+      }
+      const rgb: [number, number, number] = [sr / sa, sg / sa, sb / sa];
+      out[cy * cols + cx] = toHex(...(onLight ? readableOnLight(...rgb) : rgb));
     }
   }
   return out;
@@ -355,7 +381,8 @@ export function renderField(field: Field, options: AsciiOptions = {}, modify?: D
   const chars = characters(field, density, o);
 
   const monoColor = typeof o.color === 'object' ? o.color.mono : null;
-  const colors = o.color === 'original' ? cellColors(field) : null;
+  const colors = o.color === 'original' ? cellColors(field, o.invert) : null;
+  const blank = o.mode === 'braille' ? BRAILLE_BLANK : ' ';
 
   const cells: Cell[][] = [];
   const lines: string[] = [];
@@ -373,12 +400,14 @@ export function renderField(field: Field, options: AsciiOptions = {}, modify?: D
         }
       }
       line.push(cell);
-      text += char;
+      text += char === ' ' ? blank : char;
     }
     cells.push(line);
-    lines.push(text.replace(/\s+$/, ''));
+    lines.push(trimEnd(text, blank));
   }
-  return { columns: field.cols, rows: field.rows, cells, text: lines.join('\n') };
+  const art: AsciiArt = { columns: field.cols, rows: field.rows, cells, text: lines.join('\n') };
+  if (blank !== ' ') art.blank = blank;
+  return art;
 }
 
 /**

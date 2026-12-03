@@ -50,6 +50,41 @@ function useFit(box: React.RefObject<HTMLElement | null>, columns: number, rows:
   return size;
 }
 
+/**
+ * Characters outside ASCII (braille, block elements, dots) often come from a
+ * fallback font whose glyphs are wider or narrower than the monospace font's.
+ * Measure one and return the horizontal scale that restores a 1:2 cell.
+ */
+function useGlyphScale(sample: string | null) {
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    if (!sample) return setScale(1);
+    const measure = () => {
+      const probe = document.createElement('pre');
+      probe.className = 'art';
+      probe.style.cssText = 'position:absolute;visibility:hidden;font-size:100px';
+      document.body.append(probe);
+      probe.textContent = '0'.repeat(20);
+      const ascii = probe.getBoundingClientRect().width;
+      probe.textContent = sample.repeat(20);
+      const glyph = probe.getBoundingClientRect().width;
+      probe.remove();
+      setScale(glyph > 0 ? ascii / glyph : 1);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+  }, [sample]);
+  return scale;
+}
+
+/** A character that represents the mode's glyphs, if they are not ASCII. */
+function sampleGlyph(studio: Studio): string | null {
+  if (studio.mode === 'braille') return '⣿';
+  if (studio.mode === 'quadrants') return '█';
+  const ramp = [...studio.ramp].find((c) => c.charCodeAt(0) > 126);
+  return studio.mode === 'ramp' || studio.mode === 'shape' ? (ramp ?? null) : null;
+}
+
 function Frames({ text, html, fps, playing }: { text: string[]; html: string[] | null; fps: number; playing: boolean }) {
   const pre = useRef<HTMLPreElement>(null);
   const frame = useRef(0);
@@ -81,6 +116,58 @@ function Frames({ text, html, fps, playing }: { text: string[]; html: string[] |
   }, [text, html, fps, playing]);
   return <pre ref={pre} className="art" aria-hidden />;
 }
+
+const download = (name: string, body: string, type: string) => {
+  const url = URL.createObjectURL(new Blob([body], { type: `${type};charset=utf-8` }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+const Icon = {
+  copy: (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  ),
+  check: (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  ),
+  download: (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  ),
+  pause: (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <rect x="4" y="3" width="3" height="10" rx="0.5" fill="currentColor" />
+      <rect x="9" y="3" width="3" height="10" rx="0.5" fill="currentColor" />
+    </svg>
+  ),
+  play: (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M5 3l8 5-8 5z" fill="currentColor" />
+    </svg>
+  ),
+  sun: (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  ),
+  moon: (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  ),
+};
+
+const fileName = (emoji: string) => [...emoji].map((c) => c.codePointAt(0)!.toString(16)).join('-');
 
 function SceneView({ studio }: { studio: Studio }) {
   const box = useRef<HTMLDivElement>(null);
@@ -115,7 +202,7 @@ function SceneView({ studio }: { studio: Studio }) {
   }, [key]);
 
   if (error) return <Problem error={error} emoji={studio.emoji} />;
-  return <div ref={box} className="scene" style={studio.color.startsWith('#') ? { color: studio.color } : undefined} />;
+  return <div ref={box} className="scene" />;
 }
 
 function Problem({ error, emoji }: { error: Error; emoji: string }) {
@@ -163,31 +250,51 @@ export function Stage({
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(true);
+  const [copied, setCopied] = useState(false);
   const ready = state.status === 'ready' ? state.result : null;
   const fontSize = useFit(box, ready?.columns ?? 0, ready?.rows ?? 0);
+  const scaleX = useGlyphScale(sampleGlyph(studio));
   const scene = isScene(studio);
+  const animated = isAnimated(studio);
   const tint = studio.color.startsWith('#') ? studio.color : undefined;
+  const light = studio.stage === 'light';
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 1400);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const frames = ready ? JSON.stringify({ fps: ready.fps, frames: ready.text }) : '';
+  const copy = async () => {
+    if (!ready) return;
+    try {
+      await navigator.clipboard.writeText(animated ? frames : ready.text[0]!);
+      setCopied(true);
+    } catch {
+      /* Clipboard blocked: nothing to undo. */
+    }
+  };
 
   return (
-    <div className={`stage stage-${studio.stage}`}>
+    <div className={`stage stage-${studio.stage}`} style={tint ? ({ '--art-color': tint } as React.CSSProperties) : undefined}>
       <div className="stage-bar">
         <div className="stage-meta">
           {scene ? (
-            <span>Live scene · resize the window to see it reflow</span>
+            <span>Live background · move your pointer over it</span>
           ) : ready ? (
             <>
               <span>
                 {ready.columns} × {ready.rows}
               </span>
-              {ready.text.length > 1 && (
-                <span>
-                  {ready.text.length} frames · {ready.fps} fps
-                </span>
-              )}
               {ready.partial ? (
-                <span className="busy">Rendering {studio.frames} frames…</span>
+                <span className="busy">Animating…</span>
               ) : (
-                <span className={state.status === 'ready' && state.stale ? 'busy' : ''}>{Math.round(ready.ms)} ms</span>
+                ready.text.length > 1 && (
+                  <span>
+                    {ready.text.length} frames · {ready.fps} fps
+                  </span>
+                )
               )}
             </>
           ) : state.status === 'loading' ? (
@@ -195,20 +302,45 @@ export function Stage({
           ) : null}
         </div>
         <div className="stage-actions">
-          {isAnimated(studio) && !scene && (
-            <button type="button" className="icon-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'}>
-              {playing ? '❚❚' : '▶'}
+          {animated && !scene && (
+            <button type="button" className="icon-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'} title={playing ? 'Pause' : 'Play'}>
+              {playing ? Icon.pause : Icon.play}
             </button>
+          )}
+          {!scene && (
+            <>
+              <button type="button" className="icon-btn" onClick={copy} disabled={!ready} aria-label={animated ? 'Copy frames as JSON' : 'Copy the art'} title={animated ? 'Copy frames (JSON)' : 'Copy the art'}>
+                {copied ? Icon.check : Icon.copy}
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                disabled={!ready}
+                aria-label="Download"
+                title={animated ? 'Download frames (.json)' : 'Download (.txt)'}
+                onClick={() =>
+                  ready &&
+                  (animated
+                    ? download(`${fileName(studio.emoji)}.json`, frames, 'application/json')
+                    : download(`${fileName(studio.emoji)}.txt`, `${ready.text[0]}\n`, 'text/plain'))
+                }
+              >
+                {Icon.download}
+              </button>
+            </>
           )}
           <button
             type="button"
             className="icon-btn"
-            onClick={() => onChange({ stage: studio.stage === 'dark' ? 'light' : 'dark' })}
-            aria-label={`Preview on a ${studio.stage === 'dark' ? 'light' : 'dark'} background`}
-            title="Toggle preview background"
+            onClick={() => onChange({ stage: light ? 'dark' : 'light' })}
+            aria-label={light ? 'Dark background' : 'Light background'}
+            title={light ? 'Dark background' : 'Light background (inverts the art)'}
           >
-            {studio.stage === 'dark' ? '☀' : '☾'}
+            {light ? Icon.moon : Icon.sun}
           </button>
+          <span role="status" aria-live="polite" className="sr-only">
+            {copied ? 'Copied' : ''}
+          </span>
         </div>
       </div>
 
@@ -218,7 +350,7 @@ export function Stage({
         ) : state.status === 'error' ? (
           <Problem error={state.error} emoji={studio.emoji} />
         ) : ready ? (
-          <div style={{ fontSize, color: tint }}>
+          <div style={{ fontSize, transform: scaleX !== 1 ? `scaleX(${scaleX})` : undefined }}>
             <Frames text={ready.text} html={ready.html} fps={ready.fps} playing={playing} />
           </div>
         ) : (

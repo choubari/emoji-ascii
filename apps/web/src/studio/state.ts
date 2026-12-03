@@ -14,7 +14,6 @@ export interface Studio {
   depth: number;
   sharpness: number;
   rotate: number;
-  invert: boolean;
   dither: Dither;
   /** `none`, `original`, or a hex color used as a single tone. */
   color: string;
@@ -25,7 +24,7 @@ export interface Studio {
   direction: number;
   background: Background[];
   scale: number;
-  /** Preview backdrop, not part of the output. */
+  /** Preview background. Light also turns on `invert` in the output. */
   stage: 'dark' | 'light';
 }
 
@@ -45,13 +44,12 @@ export const DEFAULTS: Studio = {
   depth: lib.depth,
   sharpness: lib.sharpness,
   rotate: lib.rotate,
-  invert: lib.invert,
   dither: 'none',
   color: 'original',
   effects: [],
   intensity: 1,
-  fps: 24,
-  frames: 48,
+  fps: 16,
+  frames: 40,
   direction: 45,
   background: [],
   scale: 0.8,
@@ -73,7 +71,6 @@ const KEYS: Record<keyof Studio, string> = {
   depth: 'dp',
   sharpness: 's',
   rotate: 'rot',
-  invert: 'inv',
   dither: 'di',
   color: 'col',
   effects: 'fx',
@@ -142,8 +139,6 @@ export function fromQuery(search: string): Studio {
   if (ramp && [...ramp].length >= 2 && [...ramp].length <= 96) s.ramp = ramp;
   const color = get('color');
   if (color === 'none' || color === 'original' || (color && /^#[0-9a-f]{6}$/i.test(color))) s.color = color;
-  const invert = get('invert');
-  if (invert !== null) s.invert = invert === '1';
   const fx = get('effects');
   if (fx !== null) s.effects = fx.split(' ').filter((e): e is Effect => (EFFECTS as readonly string[]).includes(e));
   const bg = get('background');
@@ -165,7 +160,8 @@ export function toOptions(s: Studio): AnimationOptions {
     depth: s.depth,
     sharpness: s.sharpness,
     rotate: s.rotate,
-    invert: s.invert,
+    // A light background needs dark parts drawn dense: invert follows it.
+    invert: s.stage === 'light',
     // Braille is pure on/off dots: without dithering it loses all shading.
     dither: s.mode === 'braille' && s.dither === 'none' ? 'atkinson' : s.dither,
     color: s.color === 'original' ? 'original' : 'none',
