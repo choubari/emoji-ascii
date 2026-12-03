@@ -1,14 +1,37 @@
 {
   "name": "emoji-ascii-cli",
-  "version": "0.1.0",
-  "description": "Render emoji to ASCII art from the terminal, or pre-bake them as build assets.",
+  "version": "0.2.0",
+  "description": "Emoji to ASCII art in your terminal: in color, animated, or saved for a website.",
+  "keywords": [
+    "emoji",
+    "ascii",
+    "ascii-art",
+    "cli",
+    "terminal",
+    "animation"
+  ],
+  "homepage": "https://emoji.choubari.com",
+  "bugs": {
+    "url": "https://github.com/choubari/emoji-ascii/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/choubari/emoji-ascii.git",
+    "directory": "packages/emoji-ascii-cli"
+  },
   "license": "MIT",
+  "author": "Kawtar Choubari (https://choubari.com)",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "bin": {
     "emoji-ascii": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -24,9 +47,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/choubari/emoji-ascii.git"
   }
 }

@@ -1,32 +1,89 @@
 {
   "name": "emoji-ascii",
-  "version": "0.1.0",
-  "description": "Turn emoji into ASCII art. Zero dependencies, runs in the browser and in Node.",
+  "version": "0.2.0",
+  "description": "Turn emoji into high-quality ASCII art and animations. Zero dependencies; works in any framework, in Node and in the terminal.",
+  "keywords": [
+    "emoji",
+    "ascii",
+    "ascii-art",
+    "ascii-animation",
+    "text-art",
+    "braille",
+    "web-component",
+    "twemoji",
+    "react"
+  ],
+  "homepage": "https://emoji.choubari.com",
+  "bugs": {
+    "url": "https://github.com/choubari/emoji-ascii/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/choubari/emoji-ascii.git",
+    "directory": "packages/emoji-ascii"
+  },
   "license": "MIT",
+  "author": "Kawtar Choubari (https://choubari.com)",
   "type": "module",
-  "sideEffects": false,
-  "files": ["dist"],
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/node.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./browser": { "types": "./dist/browser.d.ts", "default": "./dist/browser.js" },
-    "./react": { "types": "./dist/react/index.d.ts", "default": "./dist/react/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "node": "./dist/node.js",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
     "./package.json": "./package.json"
   },
-  "keywords": ["emoji", "ascii", "ascii-art", "text-art", "twemoji", "react"],
-  "repository": { "type": "git", "url": "git+https://github.com/choubari/emoji-ascii.git" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "pnpm build && node --test --experimental-strip-types test/*.test.ts"
   },
-  "peerDependencies": { "react": ">=18" },
-  "peerDependenciesMeta": { "react": { "optional": true } },
+  "peerDependencies": {
+    "react": ">=18",
+    "@resvg/resvg-js": "^2.6.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@resvg/resvg-js": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/react": "^19.0.7",
     "react": "^19.0.0",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^22.10.5"
   },
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -1,3 +1,5 @@
+'use client';
+
 import type { CSSProperties, ReactNode } from 'react';
 import { AsciiArtView } from './AsciiArtView.js';
 import { useEmojiAscii, type UseEmojiAsciiOptions } from './useEmojiAscii.js';

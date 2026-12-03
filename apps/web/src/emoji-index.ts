@@ -9,11 +9,15 @@ export interface EmojiEntry {
   g: string;
   /** Extra search keywords, space separated. */
   k: string;
+  /** Set when Twemoji has no artwork for it yet. */
+  u?: 1;
 }
 
-interface EmojiIndex {
+export interface EmojiIndex {
   twemoji: string;
+  unicode?: string;
   count: number;
+  supported?: number;
   emoji: EmojiEntry[];
 }
 
@@ -34,13 +38,18 @@ function loadIndex(): Promise<EmojiIndex> {
 }
 
 export function useEmojiIndex() {
+  const [index, setIndex] = useState<EmojiIndex | null>(null);
   const [entries, setEntries] = useState<EmojiEntry[] | null>(null);
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     loadIndex().then(
-      (index) => !cancelled && setEntries(index.emoji),
+      (loaded) => {
+        if (cancelled) return;
+        setIndex(loaded);
+        setEntries(loaded.emoji);
+      },
       (cause: unknown) => !cancelled && setError(cause as Error),
     );
     return () => {
@@ -48,7 +57,7 @@ export function useEmojiIndex() {
     };
   }, []);
 
-  return { entries, error, loading: !entries && !error };
+  return { index, entries, error, loading: !entries && !error };
 }
 
 /**
@@ -74,9 +83,9 @@ export function findPasted(entries: EmojiEntry[], query: string): EmojiEntry | n
   return entries.find((entry) => entry.e === trimmed || trimmed.includes(entry.e)) ?? null;
 }
 
-export function search(entries: EmojiEntry[], query: string, limit = 120): EmojiEntry[] {
+export function search(entries: EmojiEntry[], query: string, limit = 240): EmojiEntry[] {
   const q = query.trim().toLowerCase();
-  if (!q) return entries.slice(0, limit);
+  if (!q) return entries;
 
   const pasted = findPasted(entries, q);
   if (pasted) return [pasted];

@@ -1,0 +1,22 @@
+name: Support an emoji
+description: An emoji says "not supported yet"
+title: "Support <emoji>"
+labels: ["emoji request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Emoji are drawn from [Twemoji](https://github.com/jdecked/twemoji). An emoji is "not supported yet" when Twemoji has no artwork for it — usually because it is brand new. We track these so support lands as soon as the artwork does.
+  - type: input
+    id: emoji
+    attributes:
+      label: Emoji
+      description: Paste the emoji itself.
+      placeholder: 🫪
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Where did you hit it?
+      description: Studio, web component, React, Node, CLI — and the version if you know it.

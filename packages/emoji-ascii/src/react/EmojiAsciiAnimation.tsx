@@ -1,0 +1,90 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { animateRaster, type AnimationOptions } from '../animate.js';
+import { loadEmoji, type LoadOptions } from '../load.js';
+import { playAscii, type PlayerOptions } from '../player.js';
+import type { Raster } from '../types.js';
+
+export interface EmojiAsciiAnimationProps extends AnimationOptions, LoadOptions, PlayerOptions {
+  emoji: string;
+  /** Size the text so the art spans its container's width. @default true */
+  fluid?: boolean;
+  fontSize?: string;
+  className?: string;
+  style?: CSSProperties;
+  fallback?: ReactNode;
+}
+
+const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+/**
+ * A looping ASCII animation of an emoji. Frames are computed once per option
+ * change; playback swaps strings outside React, so it never re-renders.
+ */
+export function EmojiAsciiAnimation({
+  emoji,
+  fluid = true,
+  fontSize,
+  className,
+  style,
+  fallback = null,
+  size,
+  source,
+  fontFamily,
+  resolveUrl,
+  loop,
+  autoplay,
+  respectReducedMotion,
+  pauseOffscreen,
+  fps,
+  ...options
+}: EmojiAsciiAnimationProps): ReactNode {
+  const [raster, setRaster] = useState<Raster | null>(null);
+  const pre = useRef<HTMLPreElement>(null);
+  const key = JSON.stringify(options);
+
+  useEffect(() => {
+    let cancelled = false;
+    setRaster(null);
+    loadEmoji(emoji, { size, source, fontFamily, resolveUrl }).then(
+      (r) => !cancelled && setRaster(r),
+      () => {},
+    );
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- resolveUrl is usually an inline function
+  }, [emoji, size, source, fontFamily]);
+
+  const anim = useMemo(
+    () => (raster ? animateRaster(raster, { ...options, fps }) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- options are serialized into key
+    [raster, key, fps],
+  );
+
+  useEffect(() => {
+    if (!anim || !pre.current) return;
+    const player = playAscii(pre.current, anim, { loop, autoplay, respectReducedMotion, pauseOffscreen });
+    return () => player.destroy();
+  }, [anim, loop, autoplay, respectReducedMotion, pauseOffscreen]);
+
+  if (!anim) return <>{fallback}</>;
+  return (
+    <div className={className} style={{ containerType: fluid ? 'inline-size' : undefined, ...style }}>
+      <pre
+        ref={pre}
+        role="img"
+        aria-label={`${emoji} as animated ASCII art`}
+        style={{
+          fontFamily: MONO,
+          fontSize: fluid ? `calc(100cqw / ${anim.columns} / 0.6)` : fontSize,
+          // A line two glyphs tall: an exact 1:2 cell in any monospace font.
+          lineHeight: '2ch',
+          margin: 0,
+          whiteSpace: 'pre',
+        }}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "rocket",
+    "title": "Rocket launch",
+    "emoji": "🚀",
+    "query": "e=%F0%9F%9A%80&fx=fly+trail+stars",
+    "options": {
+      "effect": [
+        "fly",
+        "trail",
+        "stars"
+      ]
+    }
+  },
+  {
+    "id": "morocco",
+    "title": "Waving flag",
+    "emoji": "🇲🇦",
+    "query": "e=%F0%9F%87%B2%F0%9F%87%A6&fx=wave",
+    "options": {
+      "effect": "wave"
+    }
+  },
+  {
+    "id": "heart",
+    "title": "Heartbeat",
+    "emoji": "❤️",
+    "query": "e=%E2%9D%A4%EF%B8%8F&fx=pulse+sparkle",
+    "options": {
+      "effect": [
+        "pulse",
+        "sparkle"
+      ]
+    }
+  },
+  {
+    "id": "coin",
+    "title": "Coin flip",
+    "emoji": "🪙",
+    "query": "e=%F0%9F%AA%99&fx=spin",
+    "options": {
+      "effect": "spin"
+    }
+  },
+  {
+    "id": "fox",
+    "title": "Line drawing",
+    "emoji": "🦊",
+    "query": "e=%F0%9F%A6%8A&cs=lines&f=0&ed=1&dp=0",
+    "options": {
+      "fill": 0,
+      "edges": 1,
+      "charset": "lines",
+      "depth": 0
+    }
+  },
+  {
+    "id": "fire",
+    "title": "Campfire",
+    "emoji": "🔥",
+    "query": "e=%F0%9F%94%A5&fx=sway+sparkle",
+    "options": {
+      "effect": [
+        "sway",
+        "sparkle"
+      ]
+    }
+  },
+  {
+    "id": "robot",
+    "title": "Glitch",
+    "emoji": "🤖",
+    "query": "e=%F0%9F%A4%96&fx=glitch",
+    "options": {
+      "effect": "glitch"
+    }
+  },
+  {
+    "id": "earth",
+    "title": "Spinning globe",
+    "emoji": "🌍",
+    "query": "e=%F0%9F%8C%8D&fx=spin&m=quadrants",
+    "options": {
+      "effect": "spin",
+      "mode": "quadrants"
+    }
+  },
+  {
+    "id": "cat",
+    "title": "Braille",
+    "emoji": "🐱",
+    "query": "e=%F0%9F%90%B1&m=braille",
+    "options": {
+      "mode": "braille",
+      "columns": 64
+    }
+  },
+  {
+    "id": "gem",
+    "title": "Shimmer",
+    "emoji": "💎",
+    "query": "e=%F0%9F%92%8E&fx=shimmer",
+    "options": {
+      "effect": "shimmer"
+    }
+  },
+  {
+    "id": "wave",
+    "title": "Hello",
+    "emoji": "👋",
+    "query": "e=%F0%9F%91%8B&fx=wobble",
+    "options": {
+      "effect": "wobble"
+    }
+  },
+  {
+    "id": "ghost",
+    "title": "Reveal",
+    "emoji": "👻",
+    "query": "e=%F0%9F%91%BB&fx=reveal",
+    "options": {
+      "effect": "reveal"
+    }
+  }
+]
