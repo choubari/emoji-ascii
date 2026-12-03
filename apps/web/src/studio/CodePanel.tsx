@@ -4,8 +4,8 @@ import { snippets, type SnippetId } from './snippets';
 import type { Studio } from './state';
 
 /**
- * The code for the current settings. Collapsed to one bar by default so the
- * preview keeps the space; its height never changes with the settings.
+ * The code for the current settings. Open by default; collapse it to one bar
+ * to give the preview more room. Its height never changes with the settings.
  */
 export function CodePanel({ studio, open, onToggle }: { studio: Studio; open: boolean; onToggle: () => void }) {
   const all = useMemo(() => snippets(studio), [studio]);

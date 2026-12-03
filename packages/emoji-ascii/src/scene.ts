@@ -159,7 +159,9 @@ export async function mountEmojiScene(container: HTMLElement, initial: SceneOpti
       art.cells.forEach((row, y) => row.forEach((c, x) => (mask[y * art.columns + x] = c.char === ' ' ? 0 : 1)));
       return {
         lines: art.cells.map((row) => row.map((c) => c.char).join('')),
-        html: colored ? toHtml(art).split('\n') : null,
+        // Plain spaces for empty cells, like the padding and the background
+        // layer, so colored and plain lines are the same width.
+        html: colored ? toHtml({ ...art, blank: ' ' }).split('\n') : null,
         mask,
       };
     });

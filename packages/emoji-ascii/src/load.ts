@@ -22,7 +22,10 @@ export interface LoadOptions {
   fontFamily?: string;
   /** Serve the artwork from elsewhere, e.g. a self-hosted Twemoji copy. */
   resolveUrl?: (emoji: string) => string;
-  /** Custom fetch, e.g. one with caching or a proxy. */
+  /**
+   * Custom fetch, e.g. one with caching or a proxy. Results are cached by URL,
+   * so the first fetch for an emoji is the one later calls share.
+   */
   fetch?: typeof fetch;
 }
 
@@ -53,7 +56,7 @@ async function fetchSvg(emoji: string, url: string, doFetch: typeof fetch): Prom
   }
   // jsDelivr answers 404 for a filename Twemoji does not ship; that is how a
   // brand-new emoji shows up, so it gets its own code.
-  if (res.status === 404 || res.status === 403) {
+  if (res.status === 404) {
     throw new EmojiAsciiError(
       'UNSUPPORTED_EMOJI',
       emoji,
@@ -109,6 +112,7 @@ export function loadEmoji(emoji: string, options: LoadOptions = {}): Promise<Ras
         svg = fetchSvg(valid, url, options.fetch ?? globalThis.fetch.bind(globalThis));
         svgCache.set(url, svg);
         svg.catch(() => svgCache.delete(url));
+        if (svgCache.size > 128) svgCache.delete(svgCache.keys().next().value!);
       }
       const text = await svg;
       try {

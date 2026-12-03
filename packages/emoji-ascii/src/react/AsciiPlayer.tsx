@@ -35,8 +35,16 @@ export function AsciiPlayer({
   const first = animation.frames[0];
   const html = 'html' in animation && animation.html === true;
   const firstText = typeof first === 'string' ? (html ? first.replace(/<[^>]+>/g, '') : first) : (first?.text ?? '');
+  // Older or hand-made frame files may not say their width: then the widest
+  // line of any frame is the best guess (lines are trimmed at the right).
   const columns =
-    'columns' in animation ? animation.columns : Math.max(1, ...firstText.split('\n').map((l) => l.length));
+    animation.columns ??
+    Math.max(
+      1,
+      ...(animation.frames as (string | { text: string })[]).flatMap((f) =>
+        (typeof f === 'string' ? (html ? f.replace(/<[^>]+>/g, '') : f) : f.text).split('\n').map((l) => [...l].length),
+      ),
+    );
 
   useEffect(() => {
     const p = playAscii(pre.current!, animation, player);

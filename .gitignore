@@ -9,3 +9,5 @@ crash-report.json
 # Generated from /docs at build time.
 apps/web/public/llms.txt
 apps/web/public/llms-full.txt
+.next
+next-env.d.ts

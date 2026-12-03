@@ -23,9 +23,15 @@ const NUMBER_ATTRS = [
   'direction',
   'seed',
   'scale',
+  'alpha-threshold',
+  'char-aspect',
 ] as const;
 const STRING_ATTRS = ['mode', 'charset', 'ramp', 'dither'] as const;
-const ATTRS = ['emoji', 'color', 'invert', 'effect', 'source', 'background', 'position', ...NUMBER_ATTRS, ...STRING_ATTRS];
+const BOOLEAN_ATTRS = ['invert', 'on-light', 'normalize'] as const;
+const ATTRS = ['emoji', 'color', 'effect', 'source', 'background', 'position', ...BOOLEAN_ATTRS, ...NUMBER_ATTRS, ...STRING_ATTRS];
+
+/** `alpha-threshold` -> `alphaThreshold`: attributes are kebab-case. */
+const camel = (name: string) => name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
 
 const STYLE = `
 :host { display: block; color: inherit; overflow: hidden; }
@@ -142,13 +148,16 @@ export class EmojiAsciiElement extends Base {
     const o: Record<string, unknown> = {};
     for (const name of NUMBER_ATTRS) {
       const v = this.getAttribute(name);
-      if (v !== null && v !== '' && Number.isFinite(+v)) o[name] = +v;
+      if (v !== null && v !== '' && Number.isFinite(+v)) o[camel(name)] = +v;
     }
     for (const name of STRING_ATTRS) {
       const v = this.getAttribute(name);
       if (v) o[name] = v;
     }
-    o.invert = this.hasAttribute('invert') && this.getAttribute('invert') !== 'false';
+    // Boolean attributes: present means on, unless written as ="false".
+    for (const name of BOOLEAN_ATTRS) {
+      if (this.hasAttribute(name)) o[camel(name)] = this.getAttribute(name) !== 'false';
+    }
     const color = this.getAttribute('color') ?? 'none';
     o.color = color === 'original' ? 'original' : 'none';
     // A single color is just CSS: no per-cell spans needed.

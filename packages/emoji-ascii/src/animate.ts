@@ -461,6 +461,9 @@ export interface AnimationText {
   fps: number;
   frames: string[];
   html?: boolean;
+  /** The grid size, so players can size the text before drawing. */
+  columns?: number;
+  rows?: number;
 }
 
 /**
@@ -468,6 +471,7 @@ export interface AnimationText {
  * colored HTML (runs of one color coalesced into one span) with `html: true`.
  */
 export function animationToText(anim: AsciiAnimation, options: { html?: boolean } = {}): AnimationText {
-  if (options.html) return { fps: anim.fps, html: true, frames: anim.frames.map(toHtml) };
-  return { fps: anim.fps, frames: anim.frames.map((f) => f.text) };
+  const size = { columns: anim.columns, rows: anim.rows };
+  if (options.html) return { fps: anim.fps, ...size, html: true, frames: anim.frames.map(toHtml) };
+  return { fps: anim.fps, ...size, frames: anim.frames.map((f) => f.text) };
 }

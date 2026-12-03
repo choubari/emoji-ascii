@@ -21,8 +21,11 @@ The web component works anywhere HTML does.
 
 With a bundler, `import 'emoji-ascii/element'` once instead of the script tag.
 
-Every [option](./03-options.md) is an attribute of the same name. Lists
-(`effect`, `background`) are space-separated. The art scales to the
+Every [option](./03-options.md) is an attribute, in kebab-case:
+`on-light`, `alpha-threshold`, `char-aspect`. Lists (`effect`,
+`background`) are space-separated. Boolean attributes (`invert`,
+`on-light`, `normalize`) are on when present; write `normalize="false"` to
+turn one off. The art scales to the
 element's width, pauses while scrolled off-screen, and shows a still frame to
 visitors who prefer reduced motion.
 

@@ -1,12 +1,15 @@
 import { marked } from 'marked';
 import { useEffect, useMemo } from 'react';
 import { Link } from '../router';
+import { CopyButton } from '../ui';
 
 // The docs live as Markdown at the repository root, so they read the same on
 // GitHub and here. Order and titles come from each file's first heading.
 const files = import.meta.glob('../../../../docs/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export interface Page {
+  /** The Markdown file name, for the GitHub link. */
+  file: string;
   slug: string;
   title: string;
   order: number;
@@ -18,7 +21,7 @@ export const PAGES: Page[] = Object.entries(files)
     const name = path.split('/').pop()!.replace(/\.md$/, '');
     const [, num, slug] = /^(\d+)-(.+)$/.exec(name) ?? [, '99', name];
     const title = /^#\s+(.+)$/m.exec(body)?.[1] ?? slug!;
-    return { slug: slug!, title, order: Number(num), body };
+    return { file: path.split('/').pop()!, slug: slug!, title, order: Number(num), body };
   })
   .sort((a, b) => a.order - b.order);
 
@@ -67,7 +70,20 @@ export function Docs({ slug }: { slug: string | undefined }) {
           </Link>
         ))}
       </nav>
-      <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="docs-main">
+        <div className="docs-actions">
+          <CopyButton text={page.body} label="Copy page as Markdown" className="small" />
+          <a
+            className="btn small ghost"
+            href={`https://github.com/choubari/emoji-ascii/blob/main/docs/${page.file}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub
+          </a>
+        </div>
+        <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+      </div>
       <footer className="docs-pager">
         {prev ? <Link to={`/docs/${prev.slug}`}>← {prev.title}</Link> : <span />}
         {next ? <Link to={`/docs/${next.slug}`}>{next.title} →</Link> : <span />}

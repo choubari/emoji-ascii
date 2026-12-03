@@ -349,5 +349,7 @@ test('twemoji drops the variation selector unless the sequence has a ZWJ', () =>
 
 test('invalid input is rejected loudly', () => {
   assert.throws(() => rasterToAscii(raster(['9']), { columns: 0 }), /columns/);
+  assert.throws(() => rasterToAscii(raster(['9']), { mode: 'brail' as never }), /Unknown mode/);
+  assert.throws(() => rasterToAscii(raster(['9']), { mode: 'ramp', dither: 'foo' as never }), /Unknown dither/);
   assert.throws(() => rasterToAscii(raster(['9']), { mode: 'ramp', ramp: 'x' }), /at least 2/);
 });
