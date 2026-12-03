@@ -104,7 +104,7 @@ pnpm dev          # the studio at localhost:5173
 pnpm crash-test   # every emoji, ~10 minutes
 ```
 
-The studio is deployed by Cloudflare Pages: a preview for every pull request, production on merge to `main`.
+The studio is deployed by Cloudflare (Workers Builds): a preview for every pull request, production on merge to `main`.
 
 Contributions are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Using an AI assistant? Point it at [AGENTS.md](./AGENTS.md) and [llms.txt](https://ascii.choubari.com/llms.txt).
 
