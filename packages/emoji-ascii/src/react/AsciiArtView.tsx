@@ -56,7 +56,10 @@ export function AsciiArtView({
           // A monospace glyph is ~0.6em wide, so this makes `columns`
           // characters span exactly the container width.
           fontSize: fluid ? `calc(100cqw / ${art.columns} / 0.6)` : fontSize,
-          lineHeight: 1,
+          // The art is drawn for cells twice as tall as wide (`charAspect:
+          // 0.5`). `ch` is one glyph's advance in this font, so a 2ch line
+          // gives that exact cell in any monospace font: never stretched.
+          lineHeight: '2ch',
           margin: 0,
           whiteSpace: 'pre',
         }}

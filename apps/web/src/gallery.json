@@ -1,0 +1,122 @@
+[
+  {
+    "id": "rocket",
+    "title": "Rocket launch",
+    "emoji": "🚀",
+    "query": "e=%F0%9F%9A%80&fx=fly+trail+stars",
+    "options": {
+      "effect": [
+        "fly",
+        "trail",
+        "stars"
+      ]
+    }
+  },
+  {
+    "id": "morocco",
+    "title": "Waving flag, high resolution",
+    "emoji": "🇲🇦",
+    "query": "e=%F0%9F%87%B2%F0%9F%87%A6&fx=wave&c=80",
+    "options": {
+      "effect": "wave",
+      "columns": 80
+    }
+  },
+  {
+    "id": "heart",
+    "title": "Heartbeat",
+    "emoji": "❤️",
+    "query": "e=%E2%9D%A4%EF%B8%8F&fx=pulse+sparkle",
+    "options": {
+      "effect": [
+        "pulse",
+        "sparkle"
+      ]
+    }
+  },
+  {
+    "id": "gem",
+    "title": "Shimmer",
+    "emoji": "💎",
+    "query": "e=%F0%9F%92%8E&fx=shimmer",
+    "options": {
+      "effect": "shimmer"
+    }
+  },
+  {
+    "id": "coin",
+    "title": "Coin flip",
+    "emoji": "🪙",
+    "query": "e=%F0%9F%AA%99&fx=spin",
+    "options": {
+      "effect": "spin"
+    }
+  },
+  {
+    "id": "balloon",
+    "title": "Floating",
+    "emoji": "🎈",
+    "query": "e=%F0%9F%8E%88&fx=float",
+    "options": {
+      "effect": "float"
+    }
+  },
+  {
+    "id": "fire",
+    "title": "Campfire",
+    "emoji": "🔥",
+    "query": "e=%F0%9F%94%A5&fx=sway+sparkle",
+    "options": {
+      "effect": [
+        "sway",
+        "sparkle"
+      ]
+    }
+  },
+  {
+    "id": "gift",
+    "title": "Reveal",
+    "emoji": "🎁",
+    "query": "e=%F0%9F%8E%81&fx=reveal",
+    "options": {
+      "effect": "reveal"
+    }
+  },
+  {
+    "id": "robot",
+    "title": "Glitch",
+    "emoji": "🤖",
+    "query": "e=%F0%9F%A4%96&fx=glitch",
+    "options": {
+      "effect": "glitch"
+    }
+  },
+  {
+    "id": "wave",
+    "title": "Hello",
+    "emoji": "👋",
+    "query": "e=%F0%9F%91%8B&fx=wobble",
+    "options": {
+      "effect": "wobble"
+    }
+  },
+  {
+    "id": "cat",
+    "title": "Braille",
+    "emoji": "🐱",
+    "query": "e=%F0%9F%90%B1&m=braille",
+    "options": {
+      "mode": "braille",
+      "columns": 64
+    }
+  },
+  {
+    "id": "tree",
+    "title": "High resolution",
+    "emoji": "🌳",
+    "query": "e=%F0%9F%8C%B3&c=80",
+    "options": {
+      "columns": 80
+    }
+  }
+]

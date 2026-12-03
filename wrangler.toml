@@ -1,8 +1,22 @@
-# Cloudflare Pages
-#   Build command:        pnpm install && pnpm build
-#   Build output directory: apps/web/dist
+# Deployed as a Cloudflare Worker serving static assets, through Workers
+# Builds (Cloudflare's GitHub integration): every push builds, every branch
+# and pull request gets a preview, `main` goes to production.
 #
-# The web app imports the workspace packages, so `pnpm build` at the root must
-# run first — the filtered build above does that via workspace dependencies.
+#   Build command:  pnpm run build
+#   Deploy command: npx wrangler deploy
+#
+# No server code: the Worker only serves the studio's built files.
 name = "emoji-ascii"
-pages_build_output_dir = "apps/web/dist"
+compatibility_date = "2026-11-01"
+# Branch and pull request previews get a workers.dev link, posted on the PR.
+workers_dev = true
+preview_urls = true
+
+[assets]
+directory = "apps/web/dist"
+# The studio is a single-page app: unknown paths (/docs/scenes, /gallery)
+# serve index.html and the app routes them.
+not_found_handling = "single-page-application"
+
+# Required by `wrangler preview`, which builds branches and pull requests.
+[previews]

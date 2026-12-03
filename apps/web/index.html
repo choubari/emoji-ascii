@@ -2,17 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>emoji -&gt; ascii</title>
-    <meta
-      name="description"
-      content="Search an emoji, tune the output, copy the ASCII art. Powered by the @choubari/emoji-ascii library."
-    />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👀</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>emoji-ascii — turn emoji into ASCII art</title>
+    <meta name="description" content="Turn any emoji into ASCII art, still or animated. Tune it live, then copy the code for HTML, React, Next.js, Node or the terminal." />
+    <meta name="theme-color" content="#0a0b0f" />
+    <link rel="canonical" href="https://ascii.choubari.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="emoji-ascii" />
+    <meta property="og:url" content="https://ascii.choubari.com/" />
+    <meta property="og:title" content="emoji-ascii — turn any emoji into ASCII art" />
+    <meta property="og:description" content="Turn any emoji into ASCII art, still or animated. Tune it live, then copy the code for HTML, React, Next.js, Node or the terminal." />
+    <meta property="og:image" content="https://ascii.choubari.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A fox emoji drawn in colored ASCII characters, next to the words: emoji-ascii, turn any emoji into ASCII art." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="emoji-ascii — turn any emoji into ASCII art" />
+    <meta name="twitter:description" content="Still or animated. Any framework, Node or the terminal." />
+    <meta name="twitter:image" content="https://ascii.choubari.com/og.png" />
+    <meta name="author" content="Kawtar Choubari" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234d7cff'/><text x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='white'>{:}</text></svg>" />
     <link rel="preload" as="fetch" href="/emoji-index.json" crossorigin />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>The emoji-ascii studio needs JavaScript. The docs are also on GitHub: https://github.com/choubari/emoji-ascii/tree/main/docs</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

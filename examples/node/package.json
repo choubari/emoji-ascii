@@ -1,0 +1,12 @@
+{
+  "name": "example-node",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "emoji-ascii": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

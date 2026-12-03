@@ -4,11 +4,25 @@
   "type": "module",
   "packageManager": "pnpm@10.19.0",
   "scripts": {
-    "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test"
+    "build": "pnpm -r --filter './packages/*' --filter './apps/*' build",
+    "typecheck": "pnpm -r --filter './packages/*' --filter './apps/*' typecheck",
+    "test": "pnpm -r test",
+    "dev": "pnpm --filter @choubari/emoji-ascii-web dev",
+    "crash-test": "pnpm --filter emoji-ascii build && node scripts/crash-test.mjs",
+    "glyphs": "node scripts/gen-glyphs.mjs",
+    "gallery": "pnpm --filter emoji-ascii build && node scripts/build-gallery.mjs",
+    "og": "pnpm --filter emoji-ascii build && node scripts/build-og.mjs",
+    "examples": "pnpm -r --filter './examples/*' build"
   },
   "devDependencies": {
     "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
