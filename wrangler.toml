@@ -1,5 +1,7 @@
-# Cloudflare Pages project for the studio. Deploys run from GitHub Actions
-# (.github/workflows/deploy.yml): `pnpm build`, then
-# `wrangler pages deploy apps/web/dist`. No dashboard build settings needed.
+# Cloudflare Pages, connected to this repository through Cloudflare's GitHub
+# integration: previews for every branch and pull request, production on main.
+#   Build command:          pnpm build
+#   Build output directory: apps/web/dist
+#   Environment variables:  NODE_VERSION=22, PNPM_VERSION=10.19.0
 name = "emoji-ascii"
 pages_build_output_dir = "apps/web/dist"
