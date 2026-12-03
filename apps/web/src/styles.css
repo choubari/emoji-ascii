@@ -163,6 +163,20 @@ button {
   color: var(--text);
   background: var(--surface-3);
 }
+.credit {
+  margin-right: 6px;
+  color: var(--faint);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.credit a {
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .credit {
+    display: none;
+  }
+}
 .topnav .icon-link {
   display: grid;
   place-items: center;
@@ -488,10 +502,10 @@ button {
   inset: 0;
   font: 10px var(--mono);
   line-height: 2ch;
-  color: var(--art-color, #9fb8ff);
+  color: var(--art-color, var(--text));
 }
 .stage-light .scene {
-  color: var(--art-color, #3c3f9a);
+  color: var(--art-color, #2a2420);
 }
 .scene .emoji-ascii-background {
   --emoji-ascii-background-opacity: 0.75;
@@ -798,7 +812,11 @@ input[type='range']::-moz-range-thumb {
     0 0 0 4px var(--text);
 }
 .swatch-original {
-  background: conic-gradient(#ffcc4d, #f4900c, #dd2e44, #78b159, #55acee, #ffcc4d);
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  font-size: 15px;
+  line-height: 1;
 }
 .swatch-custom {
   overflow: hidden;
@@ -1200,4 +1218,13 @@ input[type='range']::-moz-range-thumb {
   .brand-name {
     display: none;
   }
+}
+
+.gallery-credit {
+  margin: 40px 0 0;
+  color: var(--faint);
+  font-size: 13px;
+}
+.browser-foot a {
+  color: var(--muted);
 }

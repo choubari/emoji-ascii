@@ -33,6 +33,7 @@ export function resolveOptions(options: AsciiOptions = {}): ResolvedOptions {
     ramp: 'standard',
     invert: false,
     color: 'none',
+    onLight: false,
     rotate: 0,
     fill: 0.6,
     edges: 0.9,
@@ -381,7 +382,7 @@ export function renderField(field: Field, options: AsciiOptions = {}, modify?: D
   const chars = characters(field, density, o);
 
   const monoColor = typeof o.color === 'object' ? o.color.mono : null;
-  const colors = o.color === 'original' ? cellColors(field, o.invert) : null;
+  const colors = o.color === 'original' ? cellColors(field, o.onLight || o.invert) : null;
   const blank = o.mode === 'braille' ? BRAILLE_BLANK : ' ';
 
   const cells: Cell[][] = [];

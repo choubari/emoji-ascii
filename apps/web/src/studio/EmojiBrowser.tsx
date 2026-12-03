@@ -109,7 +109,10 @@ export function EmojiBrowser({ selected, onSelect }: { selected: string; onSelec
 
       {index && (
         <p className="browser-foot">
-          {index.supported ?? index.count} of {index.count} emoji supported · Twemoji {index.twemoji}
+          {index.supported ?? index.count} of {index.count} emoji supported · Twemoji {index.twemoji} · by{' '}
+          <a href="https://choubari.com" target="_blank" rel="noopener">
+            choubari.com
+          </a>
         </p>
       )}
     </div>

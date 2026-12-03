@@ -63,6 +63,13 @@ export interface AsciiOptions {
   /** @default 'none' */
   color?: ColorMode;
   /**
+   * The art will sit on a light page: with `color: 'original'`, colors too
+   * pale to read there (a yellow face on white) are darkened. On by default
+   * when `invert` is on.
+   * @default false
+   */
+  onLight?: boolean;
+  /**
    * Turn the emoji, in degrees, counter-clockwise. The emoji is scaled down
    * to keep its corners in frame.
    * @default 0

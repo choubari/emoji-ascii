@@ -85,7 +85,21 @@ function sampleGlyph(studio: Studio): string | null {
   return studio.mode === 'ramp' || studio.mode === 'shape' ? (ramp ?? null) : null;
 }
 
-function Frames({ text, html, fps, playing }: { text: string[]; html: string[] | null; fps: number; playing: boolean }) {
+function Frames({
+  text,
+  html,
+  fps,
+  playing,
+  columns,
+  rows,
+}: {
+  text: string[];
+  html: string[] | null;
+  fps: number;
+  playing: boolean;
+  columns: number;
+  rows: number;
+}) {
   const pre = useRef<HTMLPreElement>(null);
   const frame = useRef(0);
   useEffect(() => {
@@ -114,7 +128,9 @@ function Frames({ text, html, fps, playing }: { text: string[]; html: string[] |
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [text, html, fps, playing]);
-  return <pre ref={pre} className="art" aria-hidden />;
+  // A fixed width: colored and plain output differ in trailing spaces, and the
+  // emoji must not move when you switch between them.
+  return <pre ref={pre} className="art" style={{ width: `${columns}ch`, height: `${rows * 2}ch` }} aria-hidden />;
 }
 
 const download = (name: string, body: string, type: string) => {
@@ -351,7 +367,7 @@ export function Stage({
           <Problem error={state.error} emoji={studio.emoji} />
         ) : ready ? (
           <div style={{ fontSize, transform: scaleX !== 1 ? `scaleX(${scaleX})` : undefined }}>
-            <Frames text={ready.text} html={ready.html} fps={ready.fps} playing={playing} />
+            <Frames text={ready.text} html={ready.html} fps={ready.fps} playing={playing} columns={ready.columns} rows={ready.rows} />
           </div>
         ) : (
           <div className="stage-loading" aria-hidden>

@@ -46,6 +46,7 @@ Every entry point takes the same options. All are optional.
 | --- | --- | --- |
 | `color` | `'none'` | `'none'` (plain text — color it with CSS), `'original'` (each character takes the emoji's color there), or `{ mono: '#4d7cff' }`. |
 | `invert` | `false` | Off: bright parts get dense glyphs (light text on a dark page). On: dark parts do (dark text on a light page). |
+| `onLight` | `false` | With `color: 'original'` on a light page: darkens colors too pale to read there. On whenever `invert` is. |
 
 > Dense glyphs look **bright** on a dark background and **dark** on a light
 > one. If your site has both themes, render twice and swap with CSS — the
