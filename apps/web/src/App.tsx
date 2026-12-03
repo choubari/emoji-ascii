@@ -1,77 +1,45 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useEmojiAscii } from 'emoji-ascii/react';
-import { Controls } from './components/Controls';
-import { EmojiPicker } from './components/EmojiPicker';
-import { Output } from './components/Output';
-import { DEFAULTS, fromSearchParams, toAsciiOptions, toSearchParams, type Settings } from './settings';
+import { Docs } from './docs/Docs';
+import { Gallery } from './Gallery';
+import { Link, usePath } from './router';
+import { Studio } from './studio/Studio';
+
+const REPO = 'https://github.com/choubari/emoji-ascii';
 
 export function App() {
-  const [settings, setSettings] = useState<Settings>(() =>
-    fromSearchParams(window.location.search),
-  );
-
-  const update = useCallback(
-    (patch: Partial<Settings>) => setSettings((current) => ({ ...current, ...patch })),
-    [],
-  );
-  const reset = useCallback(
-    () => setSettings((current) => ({ ...DEFAULTS, emoji: current.emoji })),
-    [],
-  );
-
-  // Keep the URL in step so any result can be linked or bookmarked. `replace`
-  // rather than `push`, so dragging a slider does not fill the back button.
-  useEffect(() => {
-    const query = toSearchParams(settings);
-    window.history.replaceState(null, '', `${window.location.pathname}${query}`);
-  }, [settings]);
-
-  // Back/forward still work, since the state lives entirely in the URL.
-  useEffect(() => {
-    const onPopState = () => setSettings(fromSearchParams(window.location.search));
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  const { art, error } = useEmojiAscii(settings.emoji, toAsciiOptions(settings));
+  const path = usePath();
+  const docs = path.startsWith('/docs');
+  const gallery = path.startsWith('/gallery');
 
   return (
-    <div className="app">
-      <header className="masthead">
-        <h1>
-          emoji <span className="arrow">-&gt;</span> ascii
-        </h1>
-        <p>
-          Search an emoji, tune the output, copy the art. Every result is also a{' '}
-          <a href="https://github.com/choubari/emoji-ascii">library call</a> — the
-          page is just the demo.
-        </p>
+    <div className={`app ${docs ? 'is-docs' : gallery ? 'is-gallery' : 'is-studio'}`}>
+      <header className="topbar">
+        <Link to="/" className="brand" aria-label="emoji-ascii studio home">
+          <span className="brand-mark" aria-hidden>
+            {'{:}'}
+          </span>
+          <span className="brand-name">emoji-ascii</span>
+        </Link>
+        <nav className="topnav" aria-label="Main">
+          <Link to="/" className={!docs && !gallery ? 'active' : ''}>
+            Studio
+          </Link>
+          <Link to="/gallery" className={gallery ? 'active' : ''}>
+            Gallery
+          </Link>
+          <Link to="/docs" className={docs ? 'active' : ''}>
+            Docs
+          </Link>
+          <a href={REPO} target="_blank" rel="noreferrer" className="icon-link" aria-label="emoji-ascii on GitHub">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+          </a>
+        </nav>
       </header>
-
-      <main className="layout">
-        <section className="column column-pick" aria-label="Choose an emoji">
-          <EmojiPicker selected={settings.emoji} onSelect={(emoji) => update({ emoji })} />
-        </section>
-
-        <section className="column column-art" aria-label="Result">
-          <Output emoji={settings.emoji} art={art} error={error} />
-        </section>
-
-        <section className="column column-tune" aria-label="Options">
-          <Controls settings={settings} onChange={update} onReset={reset} />
-        </section>
-      </main>
-
-      <footer className="colophon">
-        <code>
-          rasterToAscii(await rasterizeEmoji({JSON.stringify(settings.emoji)}), {'{ '}
-          columns: {settings.columns}, ramp: {JSON.stringify(settings.ramp)}
-          {' }'})
-        </code>
-        <p>
-          Artwork from <a href="https://github.com/jdecked/twemoji">Twemoji</a>, CC-BY 4.0.
-        </p>
-      </footer>
+      {docs ? <Docs slug={path.split('/')[2]} /> : gallery ? <Gallery /> : <Studio key={location.search} />}
     </div>
   );
 }

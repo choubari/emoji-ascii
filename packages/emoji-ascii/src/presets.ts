@@ -6,9 +6,9 @@ import type { AsciiOptions } from './types.js';
  * both cost and fidelity.
  */
 export const QUALITY_PRESETS = {
-  compact: { columns: 32, ramp: 'minimal' },
-  balanced: { columns: 64, ramp: 'standard' },
-  detailed: { columns: 100, ramp: 'detailed' },
+  compact: { columns: 40 },
+  balanced: { columns: 64 },
+  detailed: { columns: 100 },
 } as const satisfies Record<string, AsciiOptions>;
 
 export type QualityPreset = keyof typeof QUALITY_PRESETS;

@@ -1,9 +1,12 @@
+'use client';
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { rasterToAscii, withQuality } from '../index.js';
-import { rasterizeEmoji, type RasterizeOptions } from '../browser.js';
+import { loadEmoji, type LoadOptions } from '../load.js';
+import type { Raster } from '../types.js';
 import type { AsciiArt, AsciiOptions, QualityPreset } from '../index.js';
 
-export interface UseEmojiAsciiOptions extends AsciiOptions, RasterizeOptions {
+export interface UseEmojiAsciiOptions extends AsciiOptions, LoadOptions {
   /** Shorthand for a sensible `columns` + `ramp` pair. @default 'balanced' */
   quality?: QualityPreset;
 }
@@ -12,23 +15,6 @@ export interface UseEmojiAsciiResult {
   art: AsciiArt | null;
   loading: boolean;
   error: Error | null;
-}
-
-/** Rasterized pixels are worth reusing: only the cheap ASCII pass reruns. */
-const rasterCache = new Map<string, Promise<Awaited<ReturnType<typeof rasterizeEmoji>>>>();
-
-function getRaster(emoji: string, options: RasterizeOptions) {
-  const key = `${emoji}|${options.size ?? 256}|${options.source ?? 'twemoji'}|${options.fontFamily ?? ''}`;
-  let pending = rasterCache.get(key);
-  if (!pending) {
-    pending = rasterizeEmoji(emoji, options).catch((error: unknown) => {
-      // Do not cache a failure; a retry should be able to succeed.
-      rasterCache.delete(key);
-      throw error;
-    });
-    rasterCache.set(key, pending);
-  }
-  return pending;
 }
 
 /**
@@ -52,7 +38,7 @@ export function useEmojiAscii(
   const asciiKey = JSON.stringify([quality, asciiOptions]);
   const rasterKey = JSON.stringify([emoji, size, source, fontFamily]);
 
-  const [raster, setRaster] = useState<Awaited<ReturnType<typeof rasterizeEmoji>> | null>(null);
+  const [raster, setRaster] = useState<Raster | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const resolveUrlRef = useRef(resolveUrl);
   resolveUrlRef.current = resolveUrl;
@@ -62,7 +48,7 @@ export function useEmojiAscii(
     setError(null);
     setRaster(null);
 
-    getRaster(emoji, { size, source, fontFamily, resolveUrl: resolveUrlRef.current }).then(
+    loadEmoji(emoji, { size, source, fontFamily, resolveUrl: resolveUrlRef.current }).then(
       (result) => {
         if (!cancelled) setRaster(result);
       },

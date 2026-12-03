@@ -1,0 +1,29 @@
+name: Crash test
+
+# The full run renders every emoji in the Unicode dataset (~10 minutes).
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  all-emoji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: node scripts/crash-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crash-report
+          path: crash-report.json

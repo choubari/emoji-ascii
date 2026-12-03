@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Docs
+    url: https://ascii.choubari.com/docs
+    about: Options, effects, scenes and framework guides.
