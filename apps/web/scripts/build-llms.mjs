@@ -9,7 +9,7 @@ import { join } from 'node:path';
 const root = new URL('../../../', import.meta.url).pathname;
 const docs = join(root, 'docs');
 const out = new URL('../public/', import.meta.url).pathname;
-const SITE = process.env.SITE_URL ?? 'https://emoji.choubari.com';
+const SITE = process.env.SITE_URL ?? 'https://ascii.choubari.com';
 
 const files = (await readdir(docs)).filter((f) => f.endsWith('.md')).sort();
 const pages = await Promise.all(

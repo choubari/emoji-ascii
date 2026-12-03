@@ -7,7 +7,7 @@ body:
     attributes:
       label: Studio link
       description: If you can reproduce it in the studio, paste the URL — it contains every setting.
-      placeholder: https://emoji.choubari.com/?e=🦊&m=braille
+      placeholder: https://ascii.choubari.com/?e=🦊&m=braille
   - type: textarea
     id: what
     attributes:
