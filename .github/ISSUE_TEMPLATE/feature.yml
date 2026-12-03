@@ -1,0 +1,11 @@
+name: Idea
+description: A new effect, option, framework binding, or anything else
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to make?
+      description: Describe the result you are after; a sketch or reference helps.
+    validations:
+      required: true

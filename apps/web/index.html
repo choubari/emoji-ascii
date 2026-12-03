@@ -2,17 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>emoji -&gt; ascii</title>
-    <meta
-      name="description"
-      content="Search an emoji, tune the output, copy the ASCII art. Powered by the @choubari/emoji-ascii library."
-    />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👀</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>emoji-ascii — turn emoji into ASCII art</title>
+    <meta name="description" content="Turn any emoji into ASCII art, still or animated. Tune it live, then copy the code for HTML, React, Next.js, Node or the terminal." />
+    <meta name="theme-color" content="#0a0b0f" />
+    <meta property="og:title" content="emoji-ascii studio" />
+    <meta property="og:description" content="Turn any emoji into ASCII art, still or animated, for any framework." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234d7cff'/><text x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='white'>{:}</text></svg>" />
     <link rel="preload" as="fetch" href="/emoji-index.json" crossorigin />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>The emoji-ascii studio needs JavaScript. The docs are also on GitHub: https://github.com/choubari/emoji-ascii/tree/main/docs</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

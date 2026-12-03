@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>emoji-ascii — plain HTML</title>
+    <!-- One script tag. Swap the CDN URL for /node_modules/emoji-ascii/dist/element.js if you prefer. -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-ascii@0/dist/element.js"></script>
+    <style>
+      body { margin: 0; padding: 32px; background: #0a0b0f; color: #e9ebf1; font: 15px system-ui; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+      emoji-ascii { width: 100%; }
+      .hero { height: 320px; font: 10px ui-monospace, monospace; color: #7a9dff; }
+      .hero::part(background) { color: #5d6476; }
+    </style>
+  </head>
+  <body>
+    <h1>Plain HTML</h1>
+    <div class="grid">
+      <emoji-ascii emoji="🦊" color="original"></emoji-ascii>
+      <emoji-ascii emoji="🇲🇦" effect="wave" color="original"></emoji-ascii>
+      <emoji-ascii emoji="🪙" effect="spin" color="original"></emoji-ascii>
+      <emoji-ascii emoji="❤️" effect="pulse sparkle" mode="braille" color="original"></emoji-ascii>
+    </div>
+
+    <h2>A hero scene</h2>
+    <emoji-ascii class="hero" emoji="🚀" effect="fly trail" background="stars waves ripple" position="0.4 0.55"></emoji-ascii>
+
+    <script type="module">
+      // Errors carry a code: NOT_AN_EMOJI, UNSUPPORTED_EMOJI or LOAD_FAILED.
+      document.addEventListener('error', (e) => console.warn(e.detail?.code, e.detail?.message), true);
+    </script>
+  </body>
+</html>

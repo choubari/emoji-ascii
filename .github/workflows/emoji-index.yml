@@ -1,0 +1,35 @@
+name: Refresh emoji index
+
+# New emoji arrive through dependency updates (unicode-emoji-json) and new
+# Twemoji releases. This regenerates the studio's list weekly and opens a PR
+# when anything changed — no one has to maintain the list by hand.
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter emoji-ascii build
+      - run: pnpm --filter @choubari/emoji-ascii-web index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/emoji-index
+          title: Refresh the emoji index
+          commit-message: Refresh the emoji index
+          body: Regenerated `apps/web/public/emoji-index.json` from the latest Unicode data and Twemoji listing.

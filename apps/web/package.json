@@ -5,15 +5,17 @@
   "type": "module",
   "scripts": {
     "index": "node scripts/build-index.mjs",
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "node scripts/build-llms.mjs && vite",
+    "build": "node scripts/build-llms.mjs && tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "llms": "node scripts/build-llms.mjs"
   },
   "dependencies": {
+    "emoji-ascii": "workspace:*",
+    "marked": "^15.0.12",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "emoji-ascii": "workspace:*"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.7",
