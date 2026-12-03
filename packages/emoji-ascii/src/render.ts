@@ -8,6 +8,7 @@ const escapeHtml = (s: string) =>
  * a 100x100 grid stays a few hundred nodes instead of ten thousand.
  */
 export function toHtml(art: AsciiArt): string {
+  const blank = art.blank ?? ' ';
   const lines = art.cells.map((row) => {
     let html = '';
     let run = '';
@@ -26,7 +27,7 @@ export function toHtml(art: AsciiArt): string {
         flush();
         runColor = cell.color;
       }
-      run += cell.char;
+      run += cell.char === ' ' ? blank : cell.char;
     }
     flush();
     return html;

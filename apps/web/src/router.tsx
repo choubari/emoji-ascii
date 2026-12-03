@@ -3,6 +3,8 @@ import { useEffect, useState, type AnchorHTMLAttributes } from 'react';
 const listeners = new Set<() => void>();
 export function navigate(to: string) {
   history.pushState(null, '', to);
+  // A new page starts at the top, wherever the last one was scrolled.
+  if (!to.includes('#')) window.scrollTo(0, 0);
   listeners.forEach((l) => l());
 }
 

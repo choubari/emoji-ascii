@@ -21,15 +21,15 @@ const ITEMS = [
   { id: 'rocket', title: 'Rocket launch', emoji: '🚀', options: { effect: ['fly', 'trail', 'stars'] }, query: 'fx=fly+trail+stars' },
   { id: 'morocco', title: 'Waving flag', emoji: '🇲🇦', options: { effect: 'wave' }, query: 'fx=wave' },
   { id: 'heart', title: 'Heartbeat', emoji: '❤️', options: { effect: ['pulse', 'sparkle'] }, query: 'fx=pulse+sparkle' },
-  { id: 'coin', title: 'Coin flip', emoji: '🪙', options: { effect: 'spin' }, query: 'fx=spin' },
-  { id: 'fox', title: 'Line drawing', emoji: '🦊', options: { fill: 0, edges: 1, charset: 'lines', depth: 0 }, query: 'cs=lines&f=0&ed=1&dp=0' },
-  { id: 'fire', title: 'Campfire', emoji: '🔥', options: { effect: ['sway', 'sparkle'] }, query: 'fx=sway+sparkle' },
-  { id: 'robot', title: 'Glitch', emoji: '🤖', options: { effect: 'glitch' }, query: 'fx=glitch' },
-  { id: 'earth', title: 'Spinning globe', emoji: '🌍', options: { effect: 'spin', mode: 'quadrants' }, query: 'fx=spin&m=quadrants' },
-  { id: 'cat', title: 'Braille', emoji: '🐱', options: { mode: 'braille', columns: 64 }, query: 'm=braille' },
   { id: 'gem', title: 'Shimmer', emoji: '💎', options: { effect: 'shimmer' }, query: 'fx=shimmer' },
+  { id: 'coin', title: 'Coin flip', emoji: '🪙', options: { effect: 'spin' }, query: 'fx=spin' },
+  { id: 'balloon', title: 'Floating', emoji: '🎈', options: { effect: 'float' }, query: 'fx=float' },
+  { id: 'fire', title: 'Campfire', emoji: '🔥', options: { effect: ['sway', 'sparkle'] }, query: 'fx=sway+sparkle' },
+  { id: 'gift', title: 'Reveal', emoji: '🎁', options: { effect: 'reveal' }, query: 'fx=reveal' },
+  { id: 'robot', title: 'Glitch', emoji: '🤖', options: { effect: 'glitch' }, query: 'fx=glitch' },
   { id: 'wave', title: 'Hello', emoji: '👋', options: { effect: 'wobble' }, query: 'fx=wobble' },
-  { id: 'ghost', title: 'Reveal', emoji: '👻', options: { effect: 'reveal' }, query: 'fx=reveal' },
+  { id: 'cat', title: 'Braille', emoji: '🐱', options: { mode: 'braille', columns: 64 }, query: 'm=braille' },
+  { id: 'outline', title: 'Line drawing', emoji: '🐼', options: { fill: 0.15, edges: 1, depth: 0, detail: 1 }, query: 'f=0.15&ed=1&dp=0&d=1' },
 ];
 
 const FONT = 10;
@@ -110,7 +110,7 @@ ${frames.map((f, i) => frameGroup(f, i, n, seconds)).join('\n')}
 await mkdir(OUT, { recursive: true });
 const manifest = [];
 for (const item of ITEMS) {
-  const options = { columns: 48, color: 'original', frames: 24, ...item.options };
+  const options = { columns: 48, color: 'original', ...item.options };
   const label = `${item.emoji} ${item.title}, as ASCII art`;
   let body;
   if (options.effect) {

@@ -117,8 +117,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 56px;
-  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  height: 44px;
+  padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
   background: rgb(11 12 15 / 0.82);
   backdrop-filter: blur(12px);
   box-shadow: 0 1px 0 var(--hairline);
@@ -127,19 +127,19 @@ button {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: none;
   color: var(--text);
-  font: 600 15px var(--mono);
+  font: 600 14px var(--mono);
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
   background: var(--accent);
   color: #fff;
   font-size: 11px;
@@ -153,7 +153,7 @@ button {
   min-width: 0;
 }
 .topnav a {
-  padding: 6px 12px;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
   color: var(--muted);
   font-weight: 500;
@@ -166,24 +166,30 @@ button {
 .topnav .icon-link {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   padding: 0;
 }
 
 /* ---------------------------------------------------------------------------
    Studio layout: emoji | stage + code | controls
 --------------------------------------------------------------------------- */
+/* Desktop: the studio is exactly the window. Panes scroll inside it; the
+   page itself never does, so there is no empty area to scroll into. */
+@media (min-width: 761px) {
+  .app.is-studio {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
 .studio {
-  /* A fixed-height workspace: panes scroll inside it, the page does not. */
-  flex: none;
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 296px minmax(0, 1fr) 336px;
+  grid-template-columns: 284px minmax(0, 1fr) 320px;
   grid-template-rows: minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px;
-  height: calc(100dvh - 56px);
-  min-height: 620px;
+  gap: 8px;
+  padding: 8px;
 }
 
 .pane {
@@ -211,28 +217,9 @@ button {
   display: none;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1180px) and (min-width: 761px) {
   .studio {
-    grid-template-columns: 272px minmax(0, 1fr);
-    grid-template-rows: auto;
-    height: auto;
-  }
-  .pane-main {
-    grid-template-rows: 560px auto;
-  }
-  .pane-browser {
-    height: 560px;
-  }
-  .pane-controls {
-    grid-column: 1 / -1;
-    overflow: visible;
-  }
-  .controls {
-    columns: 2 300px;
-    column-gap: 10px;
-  }
-  .section {
-    break-inside: avoid;
+    grid-template-columns: 240px minmax(0, 1fr) 280px;
   }
 }
 
@@ -251,13 +238,13 @@ button {
   }
   .stage {
     order: 1;
-    height: min(52svh, 440px);
+    height: min(56svh, 480px);
   }
   .pane-main > .panel-switch {
     order: 2;
     display: flex;
     position: sticky;
-    top: 60px;
+    top: 48px;
     z-index: 5;
     box-shadow: var(--shadow);
   }
@@ -451,13 +438,16 @@ button {
 .icon-btn {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border: 0;
   border-radius: var(--radius-sm);
   background: rgb(127 127 127 / 0.14);
-  font-size: 12px;
   cursor: pointer;
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .stage-canvas {
@@ -483,8 +473,11 @@ button {
   letter-spacing: 0;
   white-space: pre;
 }
-.stage-dark .art {
-  color: var(--text);
+.art {
+  color: var(--art-color, var(--text));
+}
+.stage-light .art {
+  color: var(--art-color, #2a2420);
 }
 .stage-loading {
   font-size: 56px;
@@ -495,13 +488,17 @@ button {
   inset: 0;
   font: 10px var(--mono);
   line-height: 2ch;
-  color: #9fb8ff;
+  color: var(--art-color, #9fb8ff);
 }
 .stage-light .scene {
-  color: #3c3f9a;
+  color: var(--art-color, #3c3f9a);
 }
 .scene .emoji-ascii-background {
-  color: var(--faint);
+  --emoji-ascii-background-opacity: 0.75;
+  color: var(--muted);
+}
+.stage-light .scene .emoji-ascii-background {
+  color: #8b8178;
 }
 
 .problem {
@@ -522,7 +519,7 @@ button {
 }
 
 /* ---------------------------------------------------------------------------
-   Code
+   Code: one bar when closed, a fixed height when open.
 --------------------------------------------------------------------------- */
 .code {
   overflow: hidden;
@@ -531,28 +528,50 @@ button {
 }
 .code-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  padding: 10px 10px 6px;
+  padding: 6px 8px;
+}
+.code-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.code-caret {
+  display: inline-block;
+  color: var(--muted);
+  transition: transform 200ms var(--ease-out);
+}
+.code.open .code-caret {
+  transform: rotate(90deg);
+}
+.code-head .btn {
+  margin-left: auto;
 }
 .tabs {
   display: flex;
   gap: 2px;
-  padding: 3px;
+  min-width: 0;
+  padding: 2px;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
   overflow-x: auto;
   scrollbar-width: none;
 }
 .tabs button {
-  padding: 5px 12px;
+  padding: 4px 10px;
   border: 0;
   border-radius: var(--radius-xs);
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -561,15 +580,16 @@ button {
   background: var(--select-bg);
   color: var(--select-fg);
 }
-.code-out {
+.code-body {
+  height: 220px;
   display: flex;
-  gap: 6px;
+  flex-direction: column;
 }
 .code-install {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 10px 0 16px;
+  padding: 2px 16px 0;
   color: var(--faint);
   font-size: 12.5px;
 }
@@ -577,22 +597,17 @@ button {
   font-family: var(--mono);
 }
 .code-block {
-  position: relative;
-}
-.code-block pre {
+  flex: 1;
+  min-height: 0;
   margin: 0;
-  padding: 10px 16px 16px;
-  max-height: 200px;
+  padding: 8px 16px 12px;
   overflow: auto;
   color: #d3dafb;
   font: 12.5px/1.6 var(--mono);
 }
-.code-copy {
-  margin-left: auto;
-}
 .code-note {
   margin: 0;
-  padding: 0 16px 14px;
+  padding: 0 16px 10px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -782,6 +797,9 @@ input[type='range']::-moz-range-thumb {
     0 0 0 2px var(--surface),
     0 0 0 4px var(--text);
 }
+.swatch-original {
+  background: conic-gradient(#ffcc4d, #f4900c, #dd2e44, #78b159, #55acee, #ffcc4d);
+}
 .swatch-custom {
   overflow: hidden;
   background: conic-gradient(#ff5a5f, #ffd166, #2bd4a4, #4d7cff, #c58bff, #ff5a5f);
@@ -922,18 +940,11 @@ input[type='range']::-moz-range-thumb {
 }
 
 @media (max-width: 560px) {
-  .topbar {
-    height: 52px;
+  .code-head .tabs {
+    flex: 1;
   }
-  .brand {
-    font-size: 14px;
-  }
-  .topnav a {
-    padding: 6px 10px;
-  }
-  .code-head {
-    flex-direction: column;
-    align-items: stretch;
+  .code-toggle {
+    display: none;
   }
 }
 
@@ -1058,6 +1069,15 @@ input[type='range']::-moz-range-thumb {
   overflow-x: auto;
   border-radius: var(--radius);
   background: var(--surface);
+}
+/* ASCII art in the docs: exact 1:2 cells, never the code line height. */
+.prose pre code.language-ascii {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 2ch;
 }
 .prose pre code {
   padding: 0;

@@ -13,7 +13,7 @@ export interface Snippet {
 }
 
 const LIB = resolveOptions({});
-const ANIM_DEFAULTS = { intensity: 1, fps: 24, frames: 48, direction: 45 };
+const ANIM_DEFAULTS = { intensity: 1, fps: 16, frames: 40, direction: 45 };
 const CDN = 'https://cdn.jsdelivr.net/npm/emoji-ascii@0/dist/element.js';
 
 type Value = string | number | boolean | string[];
@@ -36,7 +36,7 @@ export function changedOptions(s: Studio): [string, Value][] {
   push('depth', s.depth, LIB.depth);
   if (s.mode === 'shape') push('sharpness', s.sharpness, LIB.sharpness);
   push('rotate', s.rotate, LIB.rotate);
-  push('invert', s.invert, LIB.invert);
+  push('invert', s.stage === 'light', LIB.invert);
   if (s.mode !== 'shape') push('dither', s.dither, s.mode === 'braille' ? 'atkinson' : 'none');
   if (s.color === 'original') out.push(['color', 'original']);
   if (isAnimated(s)) {

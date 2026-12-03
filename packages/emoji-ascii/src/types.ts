@@ -135,4 +135,11 @@ export interface AsciiArt {
   cells: Cell[][];
   /** Plain-text rendering, newline separated, trailing blanks trimmed. */
   text: string;
+  /**
+   * The character empty cells are written as in `text` and `toHtml`. A space,
+   * except in braille mode: there it is the blank braille pattern U+2800, so
+   * every character on a line has the same width even when the browser draws
+   * braille from a fallback font wider than a space.
+   */
+  blank?: string;
 }
