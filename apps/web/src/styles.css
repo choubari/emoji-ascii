@@ -492,6 +492,10 @@ button {
 }
 .stage-light .art {
   color: var(--art-color, #2a2420);
+  /* Dark strokes on a light page read thinner than light ones on dark:
+     a heavier weight gives the art the same presence in both. Monospace
+     advances do not change with weight, so proportions hold. */
+  font-weight: 600;
 }
 .stage-loading {
   font-size: 56px;
