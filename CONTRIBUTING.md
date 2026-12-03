@@ -45,6 +45,29 @@ Node 20+ and pnpm 10 (`corepack enable` gives you the right pnpm).
 3. Add it to the table in `docs/04-animation.md` with a studio link.
 4. `pnpm test` checks that every effect runs; add a test for anything specific.
 
+## Deploying the studio
+
+GitHub Actions builds and deploys on every push
+([`deploy.yml`](./.github/workflows/deploy.yml)): `main` goes to production,
+any other branch to its own preview URL, printed on the workflow run. Nothing
+needs to be built locally.
+
+One-time setup (maintainers):
+
+1. **Cloudflare API token** — Cloudflare dashboard → *My Profile* → *API
+   Tokens* → *Create Token* → *Create Custom Token*, permission
+   **Account · Cloudflare Pages · Edit**, limited to your account.
+2. **Account ID** — shown on the dashboard home, in the right-hand column
+   (or in the URL: `dash.cloudflare.com/<account-id>`).
+3. **GitHub secrets** — repository *Settings* → *Secrets and variables* →
+   *Actions* → add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+4. Re-run the latest **Deploy** workflow (or push). The first run creates the
+   `emoji-ascii` Pages project.
+5. **Custom domain** — Cloudflare → *Workers & Pages* → `emoji-ascii` →
+   *Custom domains* → add `emoji.choubari.com`, then create the CNAME it
+   shows (`emoji` → `emoji-ascii.pages.dev`) wherever `choubari.com`'s DNS
+   lives.
+
 ## Releasing
 
 Bump the version in both `packages/*/package.json`, add a `CHANGELOG.md` entry,

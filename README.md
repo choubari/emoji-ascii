@@ -104,6 +104,8 @@ pnpm dev          # the studio at localhost:5173
 pnpm crash-test   # every emoji, ~10 minutes
 ```
 
+The studio deploys itself from GitHub Actions on every push — previews for branches, production for `main`.
+
 Contributions are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Using an AI assistant? Point it at [AGENTS.md](./AGENTS.md) and [llms.txt](https://emoji.choubari.com/llms.txt).
 
 ## License
