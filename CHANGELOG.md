@@ -21,9 +21,16 @@ A rebuilt engine, animation, and a studio.
 - `playAscii` player, `<emoji-ascii>` web component, React `EmojiAsciiAnimation`, `AsciiPlayer`, `EmojiAsciiScene`.
 - Scenes: live starfield, ambient waves and cursor ripples behind an emoji.
 
+### Correctness
+- No frame of any motion effect crops the emoji: one zoom, measured over the whole loop.
+- Exact 1:2 cells via `line-height: 2ch` in every component, so art never stretches in any font; braille keeps its proportions.
+- `onLight`: with original colors on a light page, pale colors are darkened (kept saturated, yellows warmed to amber) so they read.
+- Invalid `mode` or `dither` throws instead of rendering something else.
+
 ### Tooling
 - Crash test over the full Unicode emoji set.
-- The studio: live tuning with code generation for HTML, React, Next.js, JavaScript and the CLI.
+- The studio: live tuning with code generation for HTML, React, Next.js, JavaScript and the CLI; parallel rendering; gallery; docs with "Copy page as Markdown".
+- Runnable examples for React, plain JavaScript, Next.js (Server Components) and Node, all built and checked against the library.
 
 ## 0.1.0
 

@@ -65,12 +65,15 @@ function objectLiteral(entries: [string, Value][], indent = '  '): string {
   return `{\n${entries.map(([k, v]) => `${indent}  ${k}: ${js(v)},`).join('\n')}\n${indent}}`;
 }
 
+/** `onLight` -> `on-light`, for HTML attributes and CLI flags. */
+const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
 const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 function html(s: Studio): Snippet {
   const attrs = changedOptions(s)
     .filter(([k]) => k !== 'columns' || !isScene(s))
-    .map(([k, v]) => (v === true ? k : `${k}="${attr(Array.isArray(v) ? v.join(' ') : String(v))}"`));
+    .map(([k, v]) => (v === true ? kebab(k) : `${kebab(k)}="${attr(Array.isArray(v) ? v.join(' ') : String(v))}"`));
   const style = [tint(s) ? `color: ${tint(s)}` : '', isScene(s) ? 'height: 360px' : 'width: 480px'].filter(Boolean).join('; ');
   const tag = `<emoji-ascii\n  emoji="${s.emoji}"${attrs.map((a) => `\n  ${a}`).join('')}\n  style="${style}"\n></emoji-ascii>`;
   return {
@@ -142,8 +145,8 @@ function cli(s: Studio): Snippet {
     if (k === 'background' || k === 'scale') continue;
     if (k === 'effect') flags.push(`--animate ${(v as string[]).join(',')}`);
     else if (k === 'columns') flags.push(`-c ${v}`);
-    else if (v === true) flags.push(`--${k}`);
-    else flags.push(`--${k} ${shell(String(v))}`);
+    else if (v === true) flags.push(`--${kebab(k)}`);
+    else flags.push(`--${kebab(k)} ${shell(String(v))}`);
   }
   if (tint(s)) flags.push(`--color '${tint(s)}'`);
   return {

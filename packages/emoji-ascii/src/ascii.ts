@@ -2,7 +2,7 @@ import { buildField, type Field, type Warp } from './field.js';
 import { GLYPH_GRID } from './glyphs.js';
 import { matcherFor } from './matcher.js';
 import { resolveCharset, resolveRamp } from './ramps.js';
-import type { AsciiArt, AsciiOptions, Cell, Dither, Raster } from './types.js';
+import type { AsciiArt, AsciiOptions, Cell, Dither, Raster, RenderMode } from './types.js';
 
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
 
@@ -19,6 +19,9 @@ const toHex = (r: number, g: number, b: number) =>
 export function rowsForColumns(raster: Pick<Raster, 'width' | 'height'>, columns: number, charAspect = 0.5) {
   return Math.max(1, Math.round((raster.height / raster.width) * columns * charAspect));
 }
+
+const MODES: RenderMode[] = ['shape', 'ramp', 'braille', 'quadrants'];
+const DITHERS: Dither[] = ['none', 'floyd-steinberg', 'atkinson', 'ordered'];
 
 /** Every option with its default filled in. */
 export type ResolvedOptions = Required<AsciiOptions>;
@@ -54,6 +57,12 @@ export function resolveOptions(options: AsciiOptions = {}): ResolvedOptions {
     throw new Error('`columns` must be at least 1');
   }
   resolved.columns = Math.round(resolved.columns);
+  if (!MODES.includes(resolved.mode)) {
+    throw new Error(`Unknown mode ${JSON.stringify(resolved.mode)}. Use one of: ${MODES.join(', ')}`);
+  }
+  if (!DITHERS.includes(resolved.dither)) {
+    throw new Error(`Unknown dither ${JSON.stringify(resolved.dither)}. Use one of: ${DITHERS.join(', ')}`);
+  }
   return resolved;
 }
 

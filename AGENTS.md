@@ -11,7 +11,8 @@ A pnpm monorepo:
 - `packages/emoji-ascii` — the published library (TypeScript, zero runtime deps).
 - `packages/emoji-ascii-cli` — the `emoji-ascii` CLI (depends on `@resvg/resvg-js`).
 - `apps/web` — the studio + docs site (Vite, React). Docs are the Markdown in `/docs`.
-- `scripts/` — `crash-test.mjs` (every emoji), `gen-glyphs.mjs` (glyph shapes), `bake.mjs`.
+- `examples/` — runnable React, plain JS, Next.js and Node projects, linked to the local library (`workspace:*`).
+- `scripts/` — `crash-test.mjs` (every emoji), `build-gallery.mjs` (gallery SVGs), `build-og.mjs` (social card), `gen-glyphs.mjs` (glyph shapes), `bake.mjs`.
 
 ## Commands
 
@@ -22,6 +23,8 @@ pnpm test                                # node:test unit tests
 pnpm typecheck
 node scripts/crash-test.mjs --only flags # quick end-to-end check (~2 min, needs network)
 pnpm dev                                 # studio
+pnpm --filter example-react dev          # any example: react, vanilla, nextjs, node
+NODE_ENV=production pnpm --filter example-nextjs build   # Next refuses to build with NODE_ENV=development
 ```
 
 ## Rules

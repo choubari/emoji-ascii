@@ -281,7 +281,7 @@ export function Stage({
     return () => clearTimeout(t);
   }, [copied]);
 
-  const frames = ready ? JSON.stringify({ fps: ready.fps, frames: ready.text }) : '';
+  const frames = ready ? JSON.stringify({ fps: ready.fps, columns: ready.columns, rows: ready.rows, frames: ready.text }) : '';
   const copy = async () => {
     if (!ready) return;
     try {

@@ -18,7 +18,7 @@ export function Studio() {
   const [studio, setStudio] = useState<State>(() => fromQuery(location.search));
   // On a phone only one panel shows under the preview; on wider screens all do.
   const [panel, setPanel] = useState<Panel>('emoji');
-  const [codeOpen, setCodeOpen] = useState(false);
+  const [codeOpen, setCodeOpen] = useState(true);
   const update = useCallback((patch: Partial<State>) => setStudio((s) => ({ ...s, ...patch })), []);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function Studio() {
             </button>
           ))}
         </nav>
-        <CodePanel studio={studio} open={codeOpen || panel === 'code'} onToggle={() => setCodeOpen((o) => !o)} />
+        <CodePanel studio={studio} open={codeOpen} onToggle={() => setCodeOpen((o) => !o)} />
       </main>
       <aside className="pane pane-controls" aria-label="Options">
         <Controls studio={studio} onChange={update} />

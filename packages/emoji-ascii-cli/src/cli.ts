@@ -34,6 +34,7 @@ Options
                         or your own characters, lightest first
       --color <mode>    none | original | #rrggbb                   (default: none)
       --invert          Dense glyphs for dark pixels (for light backgrounds)
+      --on-light        With --color original: darken colors too pale for a light page
       --fill <n>        How much shading is drawn, 0-1; 0 = outline (default: 0.6)
       --edges <n>       Outline strength, 0-1                       (default: 0.9)
       --rotate <deg>    Turn the emoji counter-clockwise            (default: 0)
@@ -110,6 +111,7 @@ export async function main(argv: string[]): Promise<number> {
       sharpness: { type: 'string' },
       dither: { type: 'string' },
       'no-normalize': { type: 'boolean' },
+      'on-light': { type: 'boolean' },
       animate: { type: 'string', short: 'a' },
       frames: { type: 'string' },
       fps: { type: 'string' },
@@ -166,6 +168,7 @@ export async function main(argv: string[]): Promise<number> {
       rotate: num(values.rotate, '--rotate'),
       dither: values.dither as Dither | undefined,
       normalize: values['no-normalize'] ? false : undefined,
+      onLight: values['on-light'],
       invert: values.invert,
       charAspect: num(values.aspect, '--aspect'),
       alphaThreshold: num(values.alpha, '--alpha'),

@@ -20,12 +20,6 @@ export function App() {
           <span className="brand-name">emoji-ascii</span>
         </Link>
         <nav className="topnav" aria-label="Main">
-          <span className="credit">
-            by{' '}
-            <a href="https://choubari.com" target="_blank" rel="noopener">
-              choubari.com
-            </a>
-          </span>
           <Link to="/" className={!docs && !gallery ? 'active' : ''}>
             Studio
           </Link>
