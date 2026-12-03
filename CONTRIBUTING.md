@@ -47,18 +47,19 @@ Node 20+ and pnpm 10 (`corepack enable` gives you the right pnpm).
 
 ## Deploying the studio
 
-Cloudflare Pages is connected to this repository through its GitHub
-integration: every pull request gets a preview link, and merging to `main`
-deploys to production. Nothing is built locally and no deploy workflow is
-needed (the site is static).
+The studio is a Cloudflare Worker that serves the built files
+([`wrangler.toml`](./wrangler.toml)), deployed by Workers Builds,
+Cloudflare's GitHub integration: every push builds on Cloudflare, every
+branch and pull request gets a preview, and `main` goes to production.
+Nothing is built locally and no GitHub Actions deploy is needed.
 
-Project settings, for reference (Workers & Pages → `emoji-ascii` → Settings):
+Project settings (Workers & Pages → `emoji-ascii` → Settings → Build):
 
 | Setting | Value |
 | --- | --- |
-| Build command | `pnpm build` |
-| Build output directory | `apps/web/dist` |
-| Environment variables | `NODE_VERSION=22`, `PNPM_VERSION=10.19.0` |
+| Build command | `pnpm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
 
 ## Releasing
 
