@@ -22,7 +22,7 @@ export const PAGES: Page[] = Object.entries(files)
   })
   .sort((a, b) => a.order - b.order);
 
-const SITE = 'https://emoji.choubari.com';
+const SITE = 'https://ascii.choubari.com';
 
 marked.use({
   renderer: {

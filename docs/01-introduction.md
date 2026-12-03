@@ -66,7 +66,7 @@ const art = await emojiToAscii('🦊', { columns: 48 });
 console.log(art.text);
 ```
 
-Or try every option live in the [studio](https://emoji.choubari.com), which writes the code for you.
+Or try every option live in the [studio](https://ascii.choubari.com), which writes the code for you.
 
 ## What makes it look good
 

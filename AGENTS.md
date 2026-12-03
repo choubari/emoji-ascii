@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guidance for AI coding agents working **on** this repository. To *use* the
-library in another project, read [llms.txt](https://emoji.choubari.com/llms.txt)
+library in another project, read [llms.txt](https://ascii.choubari.com/llms.txt)
 or the [docs](./docs) instead.
 
 ## What this is
@@ -33,4 +33,4 @@ pnpm dev                                 # studio
 - `src/glyphs.ts` is generated — regenerate with `node scripts/gen-glyphs.mjs`, never hand-edit.
 - A change to options or effects updates, in the same change: `src/types.ts` JSDoc, `/docs`, the studio controls (`apps/web/src/studio`), the CLI flags, and tests.
 - Rendering changes: show before/after ASCII and run the crash test.
-- Keep docs readable on GitHub: link to the site as `https://emoji.choubari.com/...`; the site rewrites those to in-app links.
+- Keep docs readable on GitHub: link to the site as `https://ascii.choubari.com/...`; the site rewrites those to in-app links.

@@ -3,8 +3,8 @@
 Turn any emoji into ASCII art — still or animated — in any framework, in Node,
 or in your terminal. Zero dependencies.
 
-**[Studio](https://emoji.choubari.com)** — tune it live and copy the code ·
-**[Docs](https://emoji.choubari.com/docs)** ·
+**[Studio](https://ascii.choubari.com)** — tune it live and copy the code ·
+**[Docs](https://ascii.choubari.com/docs)** ·
 **[GitHub](https://github.com/choubari/emoji-ascii)**
 
 ```bash

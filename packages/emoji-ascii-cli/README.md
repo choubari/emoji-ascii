@@ -9,5 +9,5 @@ npx emoji-ascii-cli 🚀 --animate fly,trail -f json > rocket.json
 npx emoji-ascii-cli --help
 ```
 
-Every option is documented in the [CLI docs](https://emoji.choubari.com/docs/cli).
+Every option is documented in the [CLI docs](https://ascii.choubari.com/docs/cli).
 Powered by [emoji-ascii](https://www.npmjs.com/package/emoji-ascii).

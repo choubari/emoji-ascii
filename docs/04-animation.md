@@ -19,21 +19,21 @@ playAscii(document.querySelector('pre'), animation);
 
 | Effect | Kind | | |
 | --- | --- | --- | --- |
-| `float` | motion | Drifts gently up and down. | [Try 🎈](https://emoji.choubari.com/?e=%F0%9F%8E%88&fx=float&col=original) |
-| `bounce` | motion | Hops, squashing on each landing. | [Try 🏀](https://emoji.choubari.com/?e=%F0%9F%8F%80&fx=bounce&col=original) |
-| `pulse` | motion | Beats like a heart. | [Try ❤️](https://emoji.choubari.com/?e=%E2%9D%A4%EF%B8%8F&fx=pulse&col=original) |
-| `spin` | motion | Turns around its vertical axis, like a coin. | [Try 🪙](https://emoji.choubari.com/?e=%F0%9F%AA%99&fx=spin&col=original) |
-| `wobble` | motion | Rocks side to side from its base. | [Try 👋](https://emoji.choubari.com/?e=%F0%9F%91%8B&fx=wobble&col=original) |
-| `sway` | motion | Ripples sideways, like heat haze or a flame. | [Try 🔥](https://emoji.choubari.com/?e=%F0%9F%94%A5&fx=sway&col=original) |
-| `wave` | motion | Waves like a flag on a pole, folds catching the light. | [Try 🇲🇦](https://emoji.choubari.com/?e=%F0%9F%87%B2%F0%9F%87%A6&fx=wave&col=original) |
-| `fly` | motion | Cruises back and forth along `direction`. | [Try 🚀](https://emoji.choubari.com/?e=%F0%9F%9A%80&fx=fly+trail&col=original) |
-| `trail` | light | A flickering exhaust trail behind it, opposite `direction`. | [Try 🚀](https://emoji.choubari.com/?e=%F0%9F%9A%80&fx=fly+trail&col=original) |
-| `shimmer` | light | A highlight sweeps diagonally across. | [Try 💎](https://emoji.choubari.com/?e=%F0%9F%92%8E&fx=shimmer&col=original) |
-| `scan` | light | A bright scanline travels down. | [Try 👾](https://emoji.choubari.com/?e=%F0%9F%91%BE&fx=scan&col=original) |
-| `sparkle` | characters | Glints flicker along the outline. | [Try ⭐](https://emoji.choubari.com/?e=%E2%AD%90&fx=sparkle&col=original) |
-| `stars` | characters | A twinkling starfield fills the empty space. | [Try 🌙](https://emoji.choubari.com/?e=%F0%9F%8C%99&fx=stars&col=original) |
-| `glitch` | characters | Corrupted glyphs and occasional row tears. | [Try 🤖](https://emoji.choubari.com/?e=%F0%9F%A4%96&fx=glitch&col=original) |
-| `reveal` | characters | Draws itself in, holds, then dissolves. | [Try 🦊](https://emoji.choubari.com/?e=%F0%9F%A6%8A&fx=reveal&col=original) |
+| `float` | motion | Drifts gently up and down. | [Try 🎈](https://ascii.choubari.com/?e=%F0%9F%8E%88&fx=float&col=original) |
+| `bounce` | motion | Hops, squashing on each landing. | [Try 🏀](https://ascii.choubari.com/?e=%F0%9F%8F%80&fx=bounce&col=original) |
+| `pulse` | motion | Beats like a heart. | [Try ❤️](https://ascii.choubari.com/?e=%E2%9D%A4%EF%B8%8F&fx=pulse&col=original) |
+| `spin` | motion | Turns around its vertical axis, like a coin. | [Try 🪙](https://ascii.choubari.com/?e=%F0%9F%AA%99&fx=spin&col=original) |
+| `wobble` | motion | Rocks side to side from its base. | [Try 👋](https://ascii.choubari.com/?e=%F0%9F%91%8B&fx=wobble&col=original) |
+| `sway` | motion | Ripples sideways, like heat haze or a flame. | [Try 🔥](https://ascii.choubari.com/?e=%F0%9F%94%A5&fx=sway&col=original) |
+| `wave` | motion | Waves like a flag on a pole, folds catching the light. | [Try 🇲🇦](https://ascii.choubari.com/?e=%F0%9F%87%B2%F0%9F%87%A6&fx=wave&col=original) |
+| `fly` | motion | Cruises back and forth along `direction`. | [Try 🚀](https://ascii.choubari.com/?e=%F0%9F%9A%80&fx=fly+trail&col=original) |
+| `trail` | light | A flickering exhaust trail behind it, opposite `direction`. | [Try 🚀](https://ascii.choubari.com/?e=%F0%9F%9A%80&fx=fly+trail&col=original) |
+| `shimmer` | light | A highlight sweeps diagonally across. | [Try 💎](https://ascii.choubari.com/?e=%F0%9F%92%8E&fx=shimmer&col=original) |
+| `scan` | light | A bright scanline travels down. | [Try 👾](https://ascii.choubari.com/?e=%F0%9F%91%BE&fx=scan&col=original) |
+| `sparkle` | characters | Glints flicker along the outline. | [Try ⭐](https://ascii.choubari.com/?e=%E2%AD%90&fx=sparkle&col=original) |
+| `stars` | characters | A twinkling starfield fills the empty space. | [Try 🌙](https://ascii.choubari.com/?e=%F0%9F%8C%99&fx=stars&col=original) |
+| `glitch` | characters | Corrupted glyphs and occasional row tears. | [Try 🤖](https://ascii.choubari.com/?e=%F0%9F%A4%96&fx=glitch&col=original) |
+| `reveal` | characters | Draws itself in, holds, then dissolves. | [Try 🦊](https://ascii.choubari.com/?e=%F0%9F%A6%8A&fx=reveal&col=original) |
 
 **Motion** effects move the emoji *before* it is converted, so outlines stay
 crisp in every frame instead of smearing. **Light** effects change the ink

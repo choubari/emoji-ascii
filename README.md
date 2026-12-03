@@ -4,7 +4,7 @@
 
 **Turn any emoji into ASCII art — still or animated — in any framework, in Node, or in your terminal.**
 
-[Studio](https://emoji.choubari.com) · [Docs](https://emoji.choubari.com/docs) · [npm](https://www.npmjs.com/package/emoji-ascii) · [Request an emoji](https://github.com/choubari/emoji-ascii/issues/new?template=emoji-request.yml)
+[Studio](https://ascii.choubari.com) · [Docs](https://ascii.choubari.com/docs) · [npm](https://www.npmjs.com/package/emoji-ascii) · [Request an emoji](https://github.com/choubari/emoji-ascii/issues/new?template=emoji-request.yml)
 
 </div>
 
@@ -31,7 +31,7 @@
   </tr>
 </table>
 
-More in the [gallery](https://emoji.choubari.com/gallery) — every one is a single emoji and a few options.
+More in the [gallery](https://ascii.choubari.com/gallery) — every one is a single emoji and a few options.
 
 - **Looks hand-drawn.** Glyphs are matched to the emoji's contours (`/ \ | _ ( )`), outlines are traced on color as well as brightness, and flat emoji get depth.
 - **Animates.** Fifteen looping effects — `fly`, `trail`, `wave`, `spin`, `pulse`, `glitch`… — plus live hero *scenes* with starfields and cursor ripples.
@@ -41,7 +41,7 @@ More in the [gallery](https://emoji.choubari.com/gallery) — every one is a sin
 
 ## Try it
 
-The **[studio](https://emoji.choubari.com)** lets you pick any emoji, tune every option live, and copy ready-to-paste code for HTML, React, Next.js, JavaScript or the CLI.
+The **[studio](https://ascii.choubari.com)** lets you pick any emoji, tune every option live, and copy ready-to-paste code for HTML, React, Next.js, JavaScript or the CLI.
 
 Or in a terminal, no install:
 
@@ -75,7 +75,7 @@ const art = await emojiToAscii('🦊', { columns: 48 });
 console.log(art.text);
 ```
 
-Everything else — every option, every effect, scenes, Next.js server rendering, the API reference — is in the **[docs](https://emoji.choubari.com/docs)** (also readable [on GitHub](./docs)).
+Everything else — every option, every effect, scenes, Next.js server rendering, the API reference — is in the **[docs](https://ascii.choubari.com/docs)** (also readable [on GitHub](./docs)).
 
 ## New emoji
 
@@ -106,7 +106,7 @@ pnpm crash-test   # every emoji, ~10 minutes
 
 The studio is deployed by Cloudflare Pages: a preview for every pull request, production on merge to `main`.
 
-Contributions are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Using an AI assistant? Point it at [AGENTS.md](./AGENTS.md) and [llms.txt](https://emoji.choubari.com/llms.txt).
+Contributions are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Using an AI assistant? Point it at [AGENTS.md](./AGENTS.md) and [llms.txt](https://ascii.choubari.com/llms.txt).
 
 ## License
 

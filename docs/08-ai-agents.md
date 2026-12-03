@@ -2,7 +2,7 @@
 
 Coding assistants can use emoji-ascii without guessing.
 
-- **[`/llms.txt`](https://emoji.choubari.com/llms.txt)** — a compact, plain-text guide to the whole API,
+- **[`/llms.txt`](https://ascii.choubari.com/llms.txt)** — a compact, plain-text guide to the whole API,
   served by this site. Point your assistant at it.
 - **[`AGENTS.md`](https://github.com/choubari/emoji-ascii/blob/main/AGENTS.md)**
   — how the repository is laid out, how to build and test, and the rules for
@@ -20,4 +20,4 @@ Coding assistants can use emoji-ascii without guessing.
    emoji itself and, if useful, `error.issueUrl`.
 5. On the server (Next.js, scripts), install `@resvg/resvg-js` and mark it
    external.
-6. Use the [studio](https://emoji.choubari.com) to find good options: it prints the exact code.
+6. Use the [studio](https://ascii.choubari.com) to find good options: it prints the exact code.
