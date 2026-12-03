@@ -14,3 +14,6 @@ directory = "apps/web/dist"
 # The studio is a single-page app: unknown paths (/docs/scenes, /gallery)
 # serve index.html and the app routes them.
 not_found_handling = "single-page-application"
+
+# Required by `wrangler preview`, which builds branches and pull requests.
+[previews]
