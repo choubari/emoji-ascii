@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "emoji-ascii": "workspace:*",
-    "marked": "^15.0.12",
+    "marked": "^18.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
