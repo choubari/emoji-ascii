@@ -10,11 +10,11 @@
     "@resvg/resvg-js": "^2.6.2",
     "emoji-ascii": "workspace:*",
     "next": "^15.1.0",
-    "react": "^19.0.0",
+    "react": "^19.3.1",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@types/react": "^19.0.7",
+    "@types/react": "^19.3.3",
     "typescript": "^5.7.3"
   }
 }
