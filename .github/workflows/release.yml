@@ -1,14 +1,18 @@
 name: Release
 
-# Push a tag like v0.2.0 to publish both packages to npm with provenance.
-# Needs an NPM_TOKEN repository secret (an npm automation token).
+# Push a tag like v0.3.0 to publish both packages to npm.
+#
+# No token: npm trusted publishing. GitHub proves to npm that this workflow,
+# in this repository, is publishing (OIDC), and npm adds provenance on its
+# own. Each package must list this repo + `release.yml` as its trusted
+# publisher on npmjs.com (package Settings -> Trusted publishing).
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
-  id-token: write
+  contents: write # create the GitHub release
+  id-token: write # trusted publishing (OIDC)
 
 jobs:
   publish:
@@ -18,22 +22,36 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Trusted publishing needs Node 22.14+ and npm 11.5.1+.
+          node-version: 24
           cache: pnpm
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm test
+
       - name: Check the tag matches the package version
         run: |
           version=$(node -p "require('./packages/emoji-ascii/package.json').version")
           test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match $version"; exit 1; }
-      - run: pnpm --filter emoji-ascii publish --no-git-checks --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - run: pnpm --filter emoji-ascii-cli publish --no-git-checks --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # pnpm pack turns `workspace:*` into the real version; npm publish then
+      # uploads the tarball through trusted publishing. A version that is
+      # already on npm (e.g. published by hand) is skipped, not an error.
+      - name: Publish
+        run: |
+          for dir in packages/emoji-ascii packages/emoji-ascii-cli; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already on npm: skipping"
+              continue
+            fi
+            (cd "$dir" && pnpm pack --pack-destination "$RUNNER_TEMP")
+            npm publish "$RUNNER_TEMP/${name}-${version}.tgz" --access public
+          done
+
       - uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true

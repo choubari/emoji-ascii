@@ -63,6 +63,12 @@ Project settings (Workers & Pages → `emoji-ascii` → Settings → Build):
 
 ## Releasing
 
-Bump the version in both `packages/*/package.json`, add a `CHANGELOG.md` entry,
-commit, then tag `vX.Y.Z` and push the tag: the release workflow builds, tests
-and publishes both packages with npm provenance.
+Releases publish through npm trusted publishing: no npm token exists anywhere.
+
+1. Bump `version` in both `packages/*/package.json` and add a `CHANGELOG.md` entry.
+2. Commit, then tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The Release workflow builds, tests, publishes both packages with provenance
+   and creates the GitHub release. Versions already on npm are skipped.
+
+Each package must have this repository and `release.yml` set as its trusted
+publisher on npmjs.com (package → Settings → Trusted publishing).
