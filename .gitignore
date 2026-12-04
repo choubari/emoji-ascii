@@ -11,3 +11,5 @@ apps/web/public/llms.txt
 apps/web/public/llms-full.txt
 .next
 next-env.d.ts
+# npm pack output
+*.tgz
