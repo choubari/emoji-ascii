@@ -15,7 +15,7 @@
     "examples": "pnpm -r --filter './examples/*' build"
   },
   "devDependencies": {
-    "typescript": "^5.7.3"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=20"
