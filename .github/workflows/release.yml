@@ -1,24 +1,38 @@
 name: Release
 
-# Push a tag like v0.3.0 to publish both packages to npm.
+# Every push to main: semantic-release reads the commit messages since the
+# last release (Conventional Commits) and decides:
+#   fix: ...                    -> patch  0.2.0 -> 0.2.1
+#   feat: ...                   -> minor  0.2.0 -> 0.3.0
+#   feat!: ... / BREAKING CHANGE -> major  0.2.0 -> 1.0.0
+#   docs:, chore:, ci:, ...      -> no release
+# When there is something to release it sets the version of both packages,
+# updates CHANGELOG.md, publishes to npm, tags vX.Y.Z and creates the GitHub
+# release. See .releaserc.json.
 #
-# No token: npm trusted publishing. GitHub proves to npm that this workflow,
-# in this repository, is publishing (OIDC), and npm adds provenance on its
-# own. Each package must list this repo + `release.yml` as its trusted
-# publisher on npmjs.com (package Settings -> Trusted publishing).
+# npm publishing uses trusted publishing (OIDC): no token. Each package lists
+# this repository and `release.yml` as its trusted publisher on npmjs.com.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
 
 permissions:
-  contents: write # create the GitHub release
-  id-token: write # trusted publishing (OIDC)
+  contents: write # push the release commit and tag
+  issues: write # comment on issues fixed by a release
+  pull-requests: write # comment on pull requests included in a release
+  id-token: write # npm trusted publishing
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # semantic-release needs the full history and tags
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -27,31 +41,22 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: npm install -g npm@latest
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm test
 
-      - name: Check the tag matches the package version
+      # Without a previous v* tag, semantic-release would treat the whole
+      # history as a first release. The baseline is v0.2.0.
+      - name: Require a previous release tag
+        id: baseline
         run: |
-          version=$(node -p "require('./packages/emoji-ascii/package.json').version")
-          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match $version"; exit 1; }
+          if git tag -l 'v*' | grep -q .; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "No v* tag yet: nothing to release from." >> "$GITHUB_STEP_SUMMARY"; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
 
-      # pnpm pack turns `workspace:*` into the real version; npm publish then
-      # uploads the tarball through trusted publishing. A version that is
-      # already on npm (e.g. published by hand) is skipped, not an error.
-      - name: Publish
-        run: |
-          for dir in packages/emoji-ascii packages/emoji-ascii-cli; do
-            name=$(node -p "require('./$dir/package.json').name")
-            version=$(node -p "require('./$dir/package.json').version")
-            if npm view "$name@$version" version >/dev/null 2>&1; then
-              echo "$name@$version is already on npm: skipping"
-              continue
-            fi
-            (cd "$dir" && pnpm pack --pack-destination "$RUNNER_TEMP")
-            npm publish "$RUNNER_TEMP/${name}-${version}.tgz" --access public
-          done
-
-      - uses: softprops/action-gh-release@v2
-        with:
-          generate_release_notes: true
+      - if: steps.baseline.outputs.ok == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.baseline.outputs.ok == 'true'
+        run: pnpm build
+      - if: steps.baseline.outputs.ok == 'true'
+        run: pnpm test
+      - if: steps.baseline.outputs.ok == 'true'
+        run: pnpm exec semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

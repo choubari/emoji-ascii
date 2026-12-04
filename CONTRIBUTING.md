@@ -61,14 +61,28 @@ Project settings (Workers & Pages → `emoji-ascii` → Settings → Build):
 | Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
 
-## Releasing
+## Commit messages and releases
 
-Releases publish through npm trusted publishing: no npm token exists anywhere.
+Releases are automatic. Every push to `main` runs
+[semantic-release](https://semantic-release.gitbook.io), which reads the
+commit messages since the last release and decides the next version from
+[Conventional Commits](https://www.conventionalcommits.org):
 
-1. Bump `version` in both `packages/*/package.json` and add a `CHANGELOG.md` entry.
-2. Commit, then tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. The Release workflow builds, tests, publishes both packages with provenance
-   and creates the GitHub release. Versions already on npm are skipped.
+| Commit message | Release |
+| --- | --- |
+| `fix: ...` | patch: 0.2.0 → 0.2.1 |
+| `feat: ...` | minor: 0.2.0 → 0.3.0 |
+| `feat!: ...` or a `BREAKING CHANGE:` footer | major: 0.2.0 → 1.0.0 |
+| `docs:`, `chore:`, `ci:`, `test:`, `refactor:`, `build:` | no release |
 
-Each package must have this repository and `release.yml` set as its trusted
-publisher on npmjs.com (package → Settings → Trusted publishing).
+When there is something to release, the workflow sets the version of both
+packages, writes `CHANGELOG.md`, publishes to npm with provenance, tags
+`vX.Y.Z` and creates the GitHub release. Never edit versions or the changelog
+by hand.
+
+Pull request titles are checked for this format, since a squash-merged PR's
+title becomes its commit message. Merging to `main` is publishing: a `feat:`
+or `fix:` merged by anyone (or any agent) ships a new version.
+
+npm publishing uses trusted publishing: no token exists. Each package lists
+this repository and `release.yml` as its trusted publisher on npmjs.com.

@@ -29,6 +29,8 @@ NODE_ENV=production pnpm --filter example-nextjs build   # Next refuses to build
 
 ## Rules
 
+- Commit messages and PR titles follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`...). They drive automatic releases: a `feat:` or `fix:` merged to `main` publishes to npm. Never bump versions or edit `CHANGELOG.md` by hand.
+
 - The library converts **emoji only**. Do not add support for images, text or SVG input.
 - No runtime dependencies in `packages/emoji-ascii`. Node-only code goes behind the `node` export condition (`src/node.ts`); browser files must only use relative imports so they work from a CDN.
 - Every option has one default, in `resolveOptions` (`src/ascii.ts`). The studio and docs read from it; never restate a default elsewhere without checking.
