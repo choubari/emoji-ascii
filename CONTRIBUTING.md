@@ -80,8 +80,7 @@ release. Never edit versions or the changelog by hand.
 Commit messages and pull request titles follow
 [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`,
 `docs:`, `chore:`...): the changelog lists `feat:` under Features, `fix:` under
-Fixes and `!` under Breaking. Pull request titles are checked for this format,
-since a squash-merged PR's title becomes its commit message.
+Fixes and `!` under Breaking.
 
 npm publishing uses trusted publishing: no token exists. Each package lists
 this repository and `release.yml` as its trusted publisher on npmjs.com.
