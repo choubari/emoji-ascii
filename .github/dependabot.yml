@@ -3,10 +3,13 @@ updates:
   # One grouped PR a month with minor and patch updates. Major versions are
   # ignored: upgrade those by hand, after checking the changes. Security
   # fixes still arrive as soon as they are published.
+  # The prefixes make PR titles pass the Conventional Commits check.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
+    commit-message:
+      prefix: 'chore(deps)'
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
@@ -17,6 +20,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    commit-message:
+      prefix: 'chore(ci)'
     groups:
       actions:
         patterns: ['*']
