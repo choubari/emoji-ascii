@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Set the version of both published packages. Called by semantic-release
- * (`prepareCmd`) with the version it computed from the commit messages; the
- * two packages always release together, at the same version.
+ * Set the version of both published packages. Called by scripts/release.mjs;
+ * the two packages always release together, at the same version.
  *
  *   node scripts/release-version.mjs 1.2.3
  */

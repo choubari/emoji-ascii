@@ -1,6 +1,6 @@
 name: PR title
 
-# Releases are computed from commit messages, so a pull request's title (the
+# The changelog is built from commit messages, so a pull request's title (the
 # commit message when it is squash-merged) must follow Conventional Commits:
 #   feat: add a sparkle effect      fix(cli): accept --on-light
 #   docs: explain scenes            chore: update dependencies

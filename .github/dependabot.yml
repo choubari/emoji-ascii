@@ -1,16 +1,22 @@
 version: 2
 updates:
+  # One grouped PR a month with minor and patch updates. Major versions are
+  # ignored: upgrade those by hand, after checking the changes. Security
+  # fixes still arrive as soon as they are published.
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
-      # New emoji arrive with these: keep them in one PR.
-      emoji-data:
-        patterns: ['unicode-emoji-json', 'emojilib']
-      dev:
-        dependency-type: development
+      dependencies:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

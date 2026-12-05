@@ -1,25 +1,26 @@
 name: Release
 
-# Every push to main: semantic-release reads the commit messages since the
-# last release (Conventional Commits) and decides:
-#   fix: ...                    -> patch  0.2.0 -> 0.2.1
-#   feat: ...                   -> minor  0.2.0 -> 0.3.0
-#   feat!: ... / BREAKING CHANGE -> major  0.2.0 -> 1.0.0
-#   docs:, chore:, ci:, ...      -> no release
-# When there is something to release it sets the version of both packages,
-# updates CHANGELOG.md, publishes to npm, tags vX.Y.Z and creates the GitHub
-# release. See .releaserc.json.
+# Releases are manual: Actions → Release → Run workflow, then pick
+#   patch  0.2.0 -> 0.2.1   (fixes)
+#   minor  0.2.0 -> 0.3.0   (new features)
+#   major  0.2.0 -> 1.0.0   (breaking changes)
+# The workflow builds and tests, sets the version of both packages, adds a
+# CHANGELOG.md section from the commit messages, publishes to npm, tags
+# vX.Y.Z and creates the GitHub release. See scripts/release.mjs.
 #
 # npm publishing uses trusted publishing (OIDC): no token. Each package lists
 # this repository and `release.yml` as its trusted publisher on npmjs.com.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        required: true
 
 permissions:
-  contents: write # push the release commit and tag
-  issues: write # comment on issues fixed by a release
-  pull-requests: write # comment on pull requests included in a release
+  contents: write # push the release commit and tag, create the release
   id-token: write # npm trusted publishing
 
 concurrency:
@@ -29,10 +30,11 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # semantic-release needs the full history and tags
+          fetch-depth: 0 # the changelog needs the history and tags
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -41,22 +43,12 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: npm install -g npm@latest
-
-      # Without a previous v* tag, semantic-release would treat the whole
-      # history as a first release. The baseline is v0.2.0.
-      - name: Require a previous release tag
-        id: baseline
-        run: |
-          if git tag -l 'v*' | grep -q .; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
-            echo "No v* tag yet: nothing to release from." >> "$GITHUB_STEP_SUMMARY"; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
-
-      - if: steps.baseline.outputs.ok == 'true'
-        run: pnpm install --frozen-lockfile
-      - if: steps.baseline.outputs.ok == 'true'
-        run: pnpm build
-      - if: steps.baseline.outputs.ok == 'true'
-        run: pnpm test
-      - if: steps.baseline.outputs.ok == 'true'
-        run: pnpm exec semantic-release
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: node scripts/release.mjs ${{ inputs.bump }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
