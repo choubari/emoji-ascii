@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Publish both packages to npm. Called by semantic-release (`publishCmd`)
- * after the versions are set and the packages are built.
+ * Publish both packages to npm. Called by scripts/release.mjs after the
+ * versions are set and the packages are built.
  *
  * `pnpm pack` turns the CLI's `workspace:*` dependency into the real version;
  * `npm publish` then uploads the tarball through npm trusted publishing (OIDC
