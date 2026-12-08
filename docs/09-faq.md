@@ -24,10 +24,17 @@ If you render `art.text` yourself, use a monospace font with
 height, pass `charAspect: glyphWidth / lineHeight` instead — for example
 `0.6 / 1.2 = 0.5` for most monospace fonts at `line-height: 1.2`.
 
-## The art is invisible on my light page
+## The art looks washed out on my light page
 
-Dense glyphs look bright on dark backgrounds. On a light background, set
-`invert: true` so dark parts of the emoji get the dense glyphs.
+With `color: 'original'`, set `onLight: true` (`on-light` on the element):
+pale colors, like a yellow face, are darkened until they read on white, and
+stay vivid. Raise `saturation` (for example `1.3`) if you want more color.
+A heavier font weight (`font-weight: 600`) also helps thin glyphs on light
+backgrounds.
+
+With one color (`color: 'none'` and a CSS `color`), pick a color dark enough
+for your page. Leave `invert` off: it draws the dark parts of the emoji
+instead of the bright ones, which hollows out most emoji.
 
 ## Is it fast enough for live use?
 

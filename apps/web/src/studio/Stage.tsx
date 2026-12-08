@@ -350,7 +350,7 @@ export function Stage({
             className="icon-btn"
             onClick={() => onChange({ stage: light ? 'dark' : 'light' })}
             aria-label={light ? 'Dark background' : 'Light background'}
-            title={light ? 'Dark background' : 'Light background (inverts the art)'}
+            title={light ? 'Dark background' : 'Light background'}
           >
             {light ? Icon.moon : Icon.sun}
           </button>

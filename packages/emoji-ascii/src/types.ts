@@ -64,11 +64,20 @@ export interface AsciiOptions {
   color?: ColorMode;
   /**
    * The art will sit on a light page: with `color: 'original'`, colors too
-   * pale to read there (a yellow face on white) are darkened. On by default
-   * when `invert` is on.
+   * pale to read there (a yellow face on white) are darkened to at least
+   * ~3.5:1 contrast. Colors keep their order, so shading and inner outlines
+   * stay visible, and stay vivid (yellow turns amber, not olive). On by
+   * default when `invert` is on.
    * @default false
    */
   onLight?: boolean;
+  /**
+   * With `color: 'original'`: how vivid the emoji's colors are. 0 is grey,
+   * 1 keeps them, up to 2 makes them punchier. Raise it on light pages where
+   * the colors look washed out.
+   * @default 1
+   */
+  saturation?: number;
   /**
    * Turn the emoji, in degrees, counter-clockwise. The emoji is scaled down
    * to keep its corners in frame.

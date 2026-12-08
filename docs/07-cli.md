@@ -24,7 +24,7 @@ npx emoji-ascii-cli 👀 ✨ 📦 -f text --out ./ascii      # one file each
 
 Every [option](./03-options.md) has a flag of the same name: `--mode`,
 `--charset`, `--ramp`, `--fill`, `--edges`, `--detail`, `--depth`,
-`--sharpness`, `--rotate`, `--dither`, `--invert`, `--no-normalize`,
+`--sharpness`, `--saturation`, `--rotate`, `--dither`, `--invert`, `--no-normalize`,
 `--gamma`, `--contrast`, `--brightness`. Plus:
 
 | Flag | |

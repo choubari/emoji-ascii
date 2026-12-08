@@ -464,11 +464,21 @@ button {
   opacity: 0.7;
 }
 
+/* Some monospace fonts (JetBrains Mono among them) draw braille with every
+   dot position visible, the empty ones hollow: blank cells turn into a grey
+   grid and solid areas look dim. Braille characters use a system font that
+   draws only the raised dots; everything else keeps the monospace font. */
+@font-face {
+  font-family: 'Braille Dots';
+  src: local('Apple Braille'), local('Segoe UI Symbol'), local('DejaVu Sans'), local('Noto Sans Symbols 2');
+  unicode-range: U+2800-28FF;
+}
+
 /* The art is drawn for cells twice as tall as wide. `2ch` is two glyph
    advances in this font, so the cell is exactly 1:2 in any monospace font. */
 .art {
   margin: 0;
-  font-family: var(--mono);
+  font-family: 'Braille Dots', var(--mono);
   line-height: 2ch;
   letter-spacing: 0;
   white-space: pre;
@@ -796,7 +806,8 @@ input[type='range']::-moz-range-thumb {
   border-radius: var(--radius-xs);
   cursor: pointer;
 }
-.swatch[aria-pressed='true'] {
+.swatch[aria-pressed='true'],
+.swatch[data-selected='true'] {
   box-shadow:
     0 0 0 2px var(--surface),
     0 0 0 4px var(--text);

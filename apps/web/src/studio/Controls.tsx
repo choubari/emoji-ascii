@@ -51,6 +51,8 @@ export function Controls({ studio: s, onChange }: { studio: Studio; onChange: (p
   const movement = s.effects.find((e) => MOVEMENTS.includes(e)) ?? 'none';
   const extras = s.effects.filter((e) => EXTRAS.includes(e));
   const animated = s.effects.length > 0;
+  // A color from the picker, not one of the swatches: the picker shows it as selected.
+  const customColor = s.color.startsWith('#') && !SWATCHES.includes(s.color);
 
   return (
     <div className="controls">
@@ -153,7 +155,12 @@ export function Controls({ studio: s, onChange }: { studio: Studio; onChange: (p
               onClick={() => onChange({ color: c })}
             />
           ))}
-          <label className="swatch swatch-custom" title="Pick any color">
+          <label
+            className="swatch swatch-custom"
+            title="Pick any color"
+            data-selected={customColor ? 'true' : undefined}
+            style={customColor ? { background: s.color } : undefined}
+          >
             <input
               type="color"
               aria-label="Pick any color"
@@ -163,6 +170,9 @@ export function Controls({ studio: s, onChange }: { studio: Studio; onChange: (p
           </label>
         </div>
         <p className="hint">The emoji swatch keeps its own colors; the others draw it in one color.</p>
+        {s.color === 'original' && (
+          <Slider label="Saturation" hint="How vivid the emoji's colors are." min={0} max={2} step={0.05} value={s.saturation} format={f2} onChange={(saturation) => onChange({ saturation })} />
+        )}
       </Section>
 
       <Section
