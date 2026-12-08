@@ -36,7 +36,6 @@ export function changedOptions(s: Studio): [string, Value][] {
   push('depth', s.depth, LIB.depth);
   if (s.mode === 'shape') push('sharpness', s.sharpness, LIB.sharpness);
   push('rotate', s.rotate, LIB.rotate);
-  push('invert', s.stage === 'light' && s.color !== 'original', LIB.invert);
   if (s.color === 'original') push('onLight', s.stage === 'light', false);
   if (s.mode !== 'shape') push('dither', s.dither, s.mode === 'braille' ? 'atkinson' : 'none');
   if (s.color === 'original') out.push(['color', 'original']);

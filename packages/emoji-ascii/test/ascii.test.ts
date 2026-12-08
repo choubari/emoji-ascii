@@ -188,6 +188,43 @@ test('original colors stay readable on a light background', () => {
   assert.ok(lum(light) <= 0.51, `darkened on light, got ${light}`);
 });
 
+/** WCAG contrast of a hex color against white. */
+function contrastOnWhite(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = (c: number) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+  const L = 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return 1.05 / (L + 0.05);
+}
+
+/** Hue and saturation of a hex color, in HSL. */
+function hsl(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const d = max - min;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  let h = 0;
+  if (d) h = (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  return { h, s, l };
+}
+
+test('onLight: a yellow face reaches 4:1 contrast and turns amber, not olive', () => {
+  const yellow = { width: 4, height: 4, data: new Uint8ClampedArray(64).map((_, i) => [255, 204, 77, 255][i % 4]!) };
+  const color = rasterToAscii(yellow, { ...PLAIN, columns: 2, color: 'original', onLight: true }).cells[0]![0]!.color!;
+  const { h, s } = hsl(color);
+  assert.ok(contrastOnWhite(color) >= 3.9, `contrast ${contrastOnWhite(color).toFixed(2)} for ${color}`);
+  assert.ok(h >= 30 && h <= 42, `amber hue, got ${h.toFixed(0)} for ${color}`);
+  assert.ok(s >= 0.8, `stays vivid, got ${s.toFixed(2)} for ${color}`);
+});
+
+test('onLight leaves colors that already read alone', () => {
+  const navy = { width: 4, height: 4, data: new Uint8ClampedArray(64).map((_, i) => [20, 40, 120, 255][i % 4]!) };
+  const art = rasterToAscii(navy, { ...PLAIN, columns: 2, color: 'original', onLight: true });
+  assert.equal(art.cells[0]![0]!.color, '#142878');
+});
+
 test('quadrants pack 2x2 blocks per character', () => {
   const top = rasterToAscii(shape(16, 32, (u, v) => v < 0.5), {
     columns: 1,

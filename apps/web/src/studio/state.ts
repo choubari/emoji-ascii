@@ -24,7 +24,7 @@ export interface Studio {
   direction: number;
   background: Background[];
   scale: number;
-  /** Preview background. Light also inverts single-color art. */
+  /** Preview background. Light darkens pale emoji colors (`onLight`). */
   stage: 'dark' | 'light';
 }
 
@@ -108,7 +108,9 @@ export function toQuery(s: Studio): string {
   for (const key of Object.keys(KEYS) as (keyof Studio)[]) {
     const value = s[key];
     const fallback = DEFAULTS[key];
-    if (JSON.stringify(value) === JSON.stringify(fallback)) continue;
+    // The emoji is always written: a link with no settings opens the
+    // first-visit rocket, so the default fox must still say it is the fox.
+    if (key !== 'emoji' && JSON.stringify(value) === JSON.stringify(fallback)) continue;
     params.set(KEYS[key], Array.isArray(value) ? value.join(' ') : typeof value === 'boolean' ? (value ? '1' : '0') : String(value));
   }
   const q = params.toString();
@@ -176,10 +178,8 @@ export function toOptions(s: Studio): AnimationOptions {
     depth: s.depth,
     sharpness: s.sharpness,
     rotate: s.rotate,
-    // On a light background, single-color art needs its dark parts drawn
-    // dense (invert). Full-color art keeps its shading; the library darkens
-    // pale colors instead.
-    invert: s.stage === 'light' && s.color !== 'original',
+    // The art keeps its shading on either background: inverting it would
+    // hollow out filled shapes. On light, the library darkens pale colors.
     onLight: s.stage === 'light',
     // Braille is pure on/off dots: without dithering it loses all shading.
     dither: s.mode === 'braille' && s.dither === 'none' ? 'atkinson' : s.dither,

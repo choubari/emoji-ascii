@@ -64,8 +64,10 @@ export interface AsciiOptions {
   color?: ColorMode;
   /**
    * The art will sit on a light page: with `color: 'original'`, colors too
-   * pale to read there (a yellow face on white) are darkened. On by default
-   * when `invert` is on.
+   * pale to read there (a yellow face on white) are darkened to at least
+   * ~3.5:1 contrast. Colors keep their order, so shading and inner outlines
+   * stay visible, and stay vivid (yellow turns amber, not olive). On by
+   * default when `invert` is on.
    * @default false
    */
   onLight?: boolean;
