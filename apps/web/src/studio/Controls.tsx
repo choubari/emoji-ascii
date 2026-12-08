@@ -48,6 +48,13 @@ const f2 = (v: number) => v.toFixed(2);
 const toggle = <T,>(list: T[], item: T): T[] => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
 const NONE = { value: 'none', label: 'None' } as const;
 
+/** WCAG relative luminance of a #rrggbb color. */
+function luminance(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = (c: number) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+}
+
 /**
  * Every choice row in the Animation tab works the same way: a None chip,
  * and clicking a selected chip unselects it.
@@ -206,6 +213,9 @@ export function Controls({
           </label>
         </div>
         <p className="hint">The emoji swatch keeps its own colors; the others draw it in one color.</p>
+        {s.stage === 'light' && /^#[0-9a-f]{6}$/i.test(s.color) && luminance(s.color) > 0.45 && (
+          <p className="hint warn">This color is too pale to read on a light background.</p>
+        )}
       </Section>
 
       </>

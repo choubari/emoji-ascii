@@ -508,6 +508,10 @@ button {
 .stage-light .scene {
   color: var(--art-color, #2a2420);
 }
+/* Same weight as the still preview on light (see .stage-light .art). */
+.stage-light .scene .emoji-ascii-subject {
+  font-weight: 600;
+}
 .scene .emoji-ascii-background {
   --emoji-ascii-background-opacity: 0.75;
   color: var(--muted);
@@ -689,6 +693,9 @@ button {
   margin: 6px 0 0;
   color: var(--faint);
   font-size: 12px;
+}
+.hint.warn {
+  color: #f0b45a;
 }
 .section > .hint {
   margin: -4px 0 12px;
@@ -1266,9 +1273,19 @@ input[type='range']::-moz-range-thumb {
   color: var(--muted);
 }
 
+/* Stage buttons sit on the stage, dark or light: a see-through grey and the
+   stage's own text color read on both. */
 .stage-stop {
   gap: 6px;
   margin-right: 4px;
+  background: rgb(127 127 127 / 0.14);
+  color: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stage .icon-btn:hover,
+  .stage .stage-stop:hover {
+    background: rgb(127 127 127 / 0.26);
+  }
 }
 @media (max-width: 480px) {
   /* Room for the stage buttons: the size and frame count are extras. */

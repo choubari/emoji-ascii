@@ -108,7 +108,9 @@ export function toQuery(s: Studio): string {
   for (const key of Object.keys(KEYS) as (keyof Studio)[]) {
     const value = s[key];
     const fallback = DEFAULTS[key];
-    if (JSON.stringify(value) === JSON.stringify(fallback)) continue;
+    // The emoji is always written: a link with no settings opens the
+    // first-visit rocket, so the default fox must still say it is the fox.
+    if (key !== 'emoji' && JSON.stringify(value) === JSON.stringify(fallback)) continue;
     params.set(KEYS[key], Array.isArray(value) ? value.join(' ') : typeof value === 'boolean' ? (value ? '1' : '0') : String(value));
   }
   const q = params.toString();
