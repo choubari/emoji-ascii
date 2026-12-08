@@ -78,7 +78,7 @@ function useGlyphScale(sample: string | null) {
 }
 
 /** A character that represents the mode's glyphs, if they are not ASCII. */
-function sampleGlyph(studio: Studio): string | null {
+function sampleGlyph(studio: { mode: string; ramp: string }): string | null {
   if (studio.mode === 'braille') return '⣿';
   if (studio.mode === 'quadrants') return '█';
   const ramp = [...studio.ramp].find((c) => c.charCodeAt(0) > 126);
@@ -163,6 +163,11 @@ const Icon = {
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
       <rect x="4" y="3" width="3" height="10" rx="0.5" fill="currentColor" />
       <rect x="9" y="3" width="3" height="10" rx="0.5" fill="currentColor" />
+    </svg>
+  ),
+  stop: (
+    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="9" height="9" rx="1" fill="currentColor" />
     </svg>
   ),
   play: (
@@ -269,7 +274,7 @@ export function Stage({
   const [copied, setCopied] = useState(false);
   const ready = state.status === 'ready' ? state.result : null;
   const fontSize = useFit(box, ready?.columns ?? 0, ready?.rows ?? 0);
-  const scaleX = useGlyphScale(sampleGlyph(studio));
+  const scaleX = useGlyphScale(ready ? sampleGlyph(ready) : null);
   const scene = isScene(studio);
   const animated = isAnimated(studio);
   const tint = studio.color.startsWith('#') ? studio.color : undefined;
@@ -318,6 +323,17 @@ export function Stage({
           ) : null}
         </div>
         <div className="stage-actions">
+          {(animated || scene) && (
+            <button
+              type="button"
+              className="btn small stage-stop"
+              onClick={() => onChange({ effects: [], background: [] })}
+              title="Remove every movement, effect and background"
+            >
+              {Icon.stop}
+              Stop animation
+            </button>
+          )}
           {animated && !scene && (
             <button type="button" className="icon-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause' : 'Play'} title={playing ? 'Pause' : 'Play'}>
               {playing ? Icon.pause : Icon.play}

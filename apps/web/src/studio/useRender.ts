@@ -13,6 +13,9 @@ export interface Rendered {
   ms: number;
   /** A quick still shown while the animation is still being rendered. */
   partial: boolean;
+  /** What it was drawn with: the stage sizes glyphs for this, not the newest settings. */
+  mode: string;
+  ramp: string;
 }
 
 export type RenderState =
@@ -106,7 +109,8 @@ export function useRender(emoji: string, options: AnimationOptions, animate: boo
 
         const still = await call(pool[0]!, { type: 'still', id: nextId++, key: emoji, options });
         if (!current()) return;
-        const stillResult: Rendered = { ...still, fps: options.fps ?? 16, ms: performance.now() - t0, partial: animate };
+        const drawn = { mode: options.mode ?? 'shape', ramp: options.ramp ?? 'standard' };
+        const stillResult: Rendered = { ...still, ...drawn, fps: options.fps ?? 16, ms: performance.now() - t0, partial: animate };
         if (!animate) {
           remember(key, stillResult);
           setState({ status: 'ready', result: stillResult, stale: false });
@@ -133,6 +137,7 @@ export function useRender(emoji: string, options: AnimationOptions, animate: boo
           html: parts[0]!.html ? parts.flatMap((p) => p.html!) : null,
           ms: performance.now() - t0,
           partial: false,
+          ...drawn,
         };
         remember(key, result);
         setState({ status: 'ready', result, stale: false });

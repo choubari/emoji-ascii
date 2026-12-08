@@ -35,7 +35,6 @@ Options
       --color <mode>    none | original | #rrggbb                   (default: none)
       --invert          Dense glyphs for dark pixels (for light backgrounds)
       --on-light        With --color original: darken colors too pale for a light page
-      --saturation <n>  With --color original: color vividness, 0-2  (default: 1)
       --fill <n>        How much shading is drawn, 0-1; 0 = outline (default: 0.6)
       --edges <n>       Outline strength, 0-1                       (default: 0.9)
       --rotate <deg>    Turn the emoji counter-clockwise            (default: 0)
@@ -110,7 +109,6 @@ export async function main(argv: string[]): Promise<number> {
       detail: { type: 'string' },
       depth: { type: 'string' },
       sharpness: { type: 'string' },
-      saturation: { type: 'string' },
       dither: { type: 'string' },
       'no-normalize': { type: 'boolean' },
       'on-light': { type: 'boolean' },
@@ -167,7 +165,6 @@ export async function main(argv: string[]): Promise<number> {
       detail: num(values.detail, '--detail'),
       depth: num(values.depth, '--depth'),
       sharpness: num(values.sharpness, '--sharpness'),
-      saturation: num(values.saturation, '--saturation'),
       rotate: num(values.rotate, '--rotate'),
       dither: values.dither as Dither | undefined,
       normalize: values['no-normalize'] ? false : undefined,

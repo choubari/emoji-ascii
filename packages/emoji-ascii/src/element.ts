@@ -13,7 +13,6 @@ const NUMBER_ATTRS = [
   'detail',
   'depth',
   'sharpness',
-  'saturation',
   'rotate',
   'gamma',
   'contrast',

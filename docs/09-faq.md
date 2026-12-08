@@ -28,8 +28,7 @@ height, pass `charAspect: glyphWidth / lineHeight` instead — for example
 
 With `color: 'original'`, set `onLight: true` (`on-light` on the element):
 pale colors, like a yellow face, are darkened until they read on white, and
-stay vivid. Raise `saturation` (for example `1.3`) if you want more color.
-A heavier font weight (`font-weight: 600`) also helps thin glyphs on light
+stay vivid, with their shading kept. A heavier font weight (`font-weight: 600`) also helps thin glyphs on light
 backgrounds.
 
 With one color (`color: 'none'` and a CSS `color`), pick a color dark enough

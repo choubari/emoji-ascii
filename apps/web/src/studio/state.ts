@@ -17,8 +17,6 @@ export interface Studio {
   dither: Dither;
   /** `none`, `original`, or a hex color used as a single tone. */
   color: string;
-  /** How vivid the emoji's own colors are (`original` only). */
-  saturation: number;
   effects: Effect[];
   intensity: number;
   fps: number;
@@ -48,7 +46,6 @@ export const DEFAULTS: Studio = {
   rotate: lib.rotate,
   dither: 'none',
   color: 'original',
-  saturation: lib.saturation,
   effects: [],
   intensity: 1,
   fps: 16,
@@ -89,7 +86,6 @@ const KEYS: Record<keyof Studio, string> = {
   rotate: 'rot',
   dither: 'di',
   color: 'col',
-  saturation: 'sat',
   effects: 'fx',
   intensity: 'i',
   fps: 'fps',
@@ -142,7 +138,6 @@ export function fromQuery(search: string): Studio {
   num('detail', 0, 2);
   num('depth', 0, 1);
   num('sharpness', 1, 4);
-  num('saturation', 0, 2);
   num('rotate', -180, 180);
   num('intensity', 0, 2);
   num('fps', 4, 60);
@@ -184,7 +179,6 @@ export function toOptions(s: Studio): AnimationOptions {
     // The art keeps its shading on either background: inverting it would
     // hollow out filled shapes. On light, the library darkens pale colors.
     onLight: s.stage === 'light',
-    saturation: s.saturation,
     // Braille is pure on/off dots: without dithering it loses all shading.
     dither: s.mode === 'braille' && s.dither === 'none' ? 'atkinson' : s.dither,
     color: s.color === 'original' ? 'original' : 'none',

@@ -37,7 +37,6 @@ export function resolveOptions(options: AsciiOptions = {}): ResolvedOptions {
     invert: false,
     color: 'none',
     onLight: false,
-    saturation: 1,
     rotate: 0,
     fill: 0.6,
     edges: 0.9,
@@ -58,9 +57,6 @@ export function resolveOptions(options: AsciiOptions = {}): ResolvedOptions {
     throw new Error('`columns` must be at least 1');
   }
   resolved.columns = Math.round(resolved.columns);
-  if (!Number.isFinite(resolved.saturation) || resolved.saturation < 0) {
-    throw new Error('`saturation` must be a number, 0 or more');
-  }
   if (!MODES.includes(resolved.mode)) {
     throw new Error(`Unknown mode ${JSON.stringify(resolved.mode)}. Use one of: ${MODES.join(', ')}`);
   }
@@ -340,16 +336,13 @@ const onLightLuminance = (L: number) =>
   L <= SHADOW ? L : SHADOW + ((L - SHADOW) / (1 - SHADOW)) * (LIGHT_PAGE_LUMINANCE - SHADOW);
 
 /**
- * Final color of a cell, in HSL:
- *
- * - `saturation` scales the emoji's own saturation (1 keeps it).
- * - `onLight`: pale colors vanish on a light page (a yellow face on white),
- *   and simply scaling them darker turns them muddy (yellow becomes olive).
- *   Instead each color's luminance is compressed (see `onLightLuminance`)
- *   by lowering its lightness, saturation is kept high, and yellows turn
- *   toward amber, the way a printed yellow looks on paper. Greys stay grey.
+ * Pale colors vanish on a light page (a yellow face on white), and simply
+ * scaling them darker turns them muddy (yellow becomes olive). Instead, in
+ * HSL, each color's luminance is compressed (see `onLightLuminance`) by
+ * lowering its lightness, saturation is kept high, and yellows turn toward
+ * amber, the way a printed yellow looks on paper. Greys stay grey.
  */
-function adjustColor(r: number, g: number, b: number, saturation: number, onLight: boolean): [number, number, number] {
+function readableOnLight(r: number, g: number, b: number): [number, number, number] {
   const R = r / 255;
   const G = g / 255;
   const B = b / 255;
@@ -365,7 +358,6 @@ function adjustColor(r: number, g: number, b: number, saturation: number, onLigh
     else h = (R - G) / d + 4;
     h *= 60;
   }
-  sat = Math.min(1, sat * saturation);
   const toRgb = (light: number): [number, number, number] => {
     const c = (1 - Math.abs(2 * light - 1)) * sat;
     const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
@@ -376,10 +368,10 @@ function adjustColor(r: number, g: number, b: number, saturation: number, onLigh
   };
   const scale = (c: [number, number, number]): [number, number, number] => [c[0] * 255, c[1] * 255, c[2] * 255];
   const L = luminance(...toRgb(l));
-  if (!onLight || L <= SHADOW) return scale(toRgb(l));
+  if (L <= SHADOW) return [r, g, b];
   const target = onLightLuminance(L);
   if (sat > 0.15) {
-    sat = Math.max(sat, Math.min(1, 0.85 * saturation));
+    sat = Math.max(sat, 0.85);
     // Yellows (40°-70°) read as olive when dark; warm them toward amber.
     if (h > 40 && h < 70) h = 36 + (h - 40) * 0.3;
   }
@@ -394,7 +386,7 @@ function adjustColor(r: number, g: number, b: number, saturation: number, onLigh
   return scale(toRgb(lo));
 }
 
-function cellColors(field: Field, saturation: number, onLight: boolean): (string | undefined)[] {
+function cellColors(field: Field, onLight: boolean): (string | undefined)[] {
   const { cols, rows, gx, gy, w, alpha, r, g, b } = field;
   const sums = new Float32Array(cols * rows * 4);
   for (let cy = 0; cy < rows; cy++) {
@@ -436,7 +428,7 @@ function cellColors(field: Field, saturation: number, onLight: boolean): (string
         continue;
       }
       const rgb: [number, number, number] = [sr / sa, sg / sa, sb / sa];
-      out[cy * cols + cx] = toHex(...(onLight || saturation !== 1 ? adjustColor(...rgb, saturation, onLight) : rgb));
+      out[cy * cols + cx] = toHex(...(onLight ? readableOnLight(...rgb) : rgb));
     }
   }
   return out;
@@ -454,7 +446,7 @@ export function renderField(field: Field, options: AsciiOptions = {}, modify?: D
   const chars = characters(field, density, o);
 
   const monoColor = typeof o.color === 'object' ? o.color.mono : null;
-  const colors = o.color === 'original' ? cellColors(field, o.saturation, o.onLight || o.invert) : null;
+  const colors = o.color === 'original' ? cellColors(field, o.onLight || o.invert) : null;
   const blank = o.mode === 'braille' ? BRAILLE_BLANK : ' ';
 
   const cells: Cell[][] = [];

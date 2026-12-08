@@ -72,13 +72,6 @@ export interface AsciiOptions {
    */
   onLight?: boolean;
   /**
-   * With `color: 'original'`: how vivid the emoji's colors are. 0 is grey,
-   * 1 keeps them, up to 2 makes them punchier. Raise it on light pages where
-   * the colors look washed out.
-   * @default 1
-   */
-  saturation?: number;
-  /**
    * Turn the emoji, in degrees, counter-clockwise. The emoji is scaled down
    * to keep its corners in frame.
    * @default 0

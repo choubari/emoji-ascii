@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CodePanel } from './CodePanel';
-import { Controls } from './Controls';
+import { Controls, type ControlsTab } from './Controls';
 import { EmojiBrowser } from './EmojiBrowser';
 import { Stage } from './Stage';
 import { fromQuery, isAnimated, isScene, toOptions, toQuery, type Studio as State } from './state';
@@ -10,7 +10,7 @@ type Panel = 'emoji' | 'style' | 'motion' | 'code';
 const PANELS: { id: Panel; label: string }[] = [
   { id: 'emoji', label: 'Emoji' },
   { id: 'style', label: 'Style' },
-  { id: 'motion', label: 'Motion' },
+  { id: 'motion', label: 'Animation' },
   { id: 'code', label: 'Code' },
 ];
 
@@ -19,6 +19,7 @@ export function Studio() {
   // On a phone only one panel shows under the preview; on wider screens all do.
   const [panel, setPanel] = useState<Panel>('emoji');
   const [codeOpen, setCodeOpen] = useState(true);
+  const [tab, setTab] = useState<ControlsTab>('style');
   const update = useCallback((patch: Partial<State>) => setStudio((s) => ({ ...s, ...patch })), []);
 
   useEffect(() => {
@@ -44,7 +45,10 @@ export function Studio() {
         <Stage studio={studio} state={render} onChange={update} />
         <nav className="panel-switch segmented" aria-label="Panels">
           {PANELS.map((p) => (
-            <button key={p.id} type="button" className="chip" aria-pressed={panel === p.id} onClick={() => setPanel(p.id)}>
+            <button key={p.id} type="button" className="chip" aria-pressed={panel === p.id} onClick={() => {
+                setPanel(p.id);
+                if (p.id === 'style' || p.id === 'motion') setTab(p.id);
+              }}>
               <span className="chip-label">{p.label}</span>
             </button>
           ))}
@@ -52,7 +56,7 @@ export function Studio() {
         <CodePanel studio={studio} open={codeOpen} onToggle={() => setCodeOpen((o) => !o)} />
       </main>
       <aside className="pane pane-controls" aria-label="Options">
-        <Controls studio={studio} onChange={update} />
+        <Controls studio={studio} onChange={update} tab={tab} onTab={setTab} />
       </aside>
     </div>
   );

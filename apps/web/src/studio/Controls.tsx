@@ -46,16 +46,52 @@ const BACKGROUNDS: { value: Background; label: string; title: string }[] = [
 const capital = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 const f2 = (v: number) => v.toFixed(2);
 const toggle = <T,>(list: T[], item: T): T[] => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
+const NONE = { value: 'none', label: 'None' } as const;
 
-export function Controls({ studio: s, onChange }: { studio: Studio; onChange: (patch: Partial<Studio>) => void }) {
-  const movement = s.effects.find((e) => MOVEMENTS.includes(e)) ?? 'none';
+/**
+ * Every choice row in the Animation tab works the same way: a None chip,
+ * and clicking a selected chip unselects it.
+ */
+function pick<T extends string>(list: T[], value: string, multiple: boolean): T[] {
+  if (value === 'none') return [];
+  if (multiple) return toggle(list, value as T);
+  return list.includes(value as T) ? [] : [value as T];
+}
+
+export type ControlsTab = 'style' | 'motion';
+
+export function Controls({
+  studio: s,
+  onChange,
+  tab,
+  onTab,
+}: {
+  studio: Studio;
+  onChange: (patch: Partial<Studio>) => void;
+  tab: ControlsTab;
+  onTab: (tab: ControlsTab) => void;
+}) {
+  const movements = s.effects.filter((e) => MOVEMENTS.includes(e)).slice(0, 1);
   const extras = s.effects.filter((e) => EXTRAS.includes(e));
   const animated = s.effects.length > 0;
+  const moving = animated || s.background.length > 0;
   // A color from the picker, not one of the swatches: the picker shows it as selected.
   const customColor = s.color.startsWith('#') && !SWATCHES.includes(s.color);
 
   return (
     <div className="controls">
+      <div className="controls-tabs segmented" role="tablist" aria-label="Options">
+        <button type="button" role="tab" className="chip" aria-selected={tab === 'style'} aria-pressed={tab === 'style'} onClick={() => onTab('style')}>
+          <span className="chip-label">Style</span>
+        </button>
+        <button type="button" role="tab" className="chip" aria-selected={tab === 'motion'} aria-pressed={tab === 'motion'} onClick={() => onTab('motion')}>
+          <span className="chip-label">Animation</span>
+          {moving && <span className="tab-dot" aria-label="(on)" />}
+        </button>
+      </div>
+
+      {tab === 'style' && (
+      <>
       <Section group="style" title="Look">
         <Chips
           label="Look"
@@ -170,52 +206,60 @@ export function Controls({ studio: s, onChange }: { studio: Studio; onChange: (p
           </label>
         </div>
         <p className="hint">The emoji swatch keeps its own colors; the others draw it in one color.</p>
-        {s.color === 'original' && (
-          <Slider label="Saturation" hint="How vivid the emoji's colors are." min={0} max={2} step={0.05} value={s.saturation} format={f2} onChange={(saturation) => onChange({ saturation })} />
-        )}
       </Section>
 
-      <Section
-        group="motion"
-        title="Movement"
-        aside={animated ? <button type="button" className="link-btn" onClick={() => onChange({ effects: [] })}>Stop all</button> : undefined}
-      >
+      </>
+      )}
+
+      {tab === 'motion' && (
+      <>
+      <Section group="motion" title="Movement">
+        <p className="hint">The emoji itself moves. One at a time.</p>
         <Chips
           label="Movement"
-          options={[{ value: 'none', label: 'None' }, ...MOVEMENTS.map((e) => ({ value: e, label: capital(e), title: EFFECT_INFO[e].replace(/`/g, '') }))]}
-          value={movement}
-          onChange={(m) => onChange({ effects: [...(m === 'none' ? [] : [m as Effect]), ...extras] })}
+          options={[NONE, ...MOVEMENTS.map((e) => ({ value: e, label: capital(e), title: EFFECT_INFO[e].replace(/`/g, '') }))]}
+          value={movements.length ? movements : ['none']}
+          onChange={(m) => onChange({ effects: [...pick(movements, m, false), ...extras] })}
         />
-        <p className="sublabel">Extras, on top</p>
+      </Section>
+
+      <Section group="motion" title="Extras">
+        <p className="hint">Effects on top of the movement. Combine any.</p>
         <Chips
           label="Extras"
-          options={EXTRAS.map((e) => ({ value: e, label: capital(e), title: EFFECT_INFO[e].replace(/`/g, '') }))}
-          value={extras}
-          onChange={(e) => onChange({ effects: [...(movement === 'none' ? [] : [movement]), ...toggle(extras, e)] })}
+          options={[NONE, ...EXTRAS.map((e) => ({ value: e, label: capital(e), title: EFFECT_INFO[e].replace(/`/g, '') }))]}
+          value={extras.length ? extras : ['none']}
+          onChange={(e) => onChange({ effects: [...movements, ...pick(extras, e, true)] })}
         />
-        {animated && (
+      </Section>
+
+      {animated && (
+        <Section group="motion" title="Timing">
           <>
             <Slider label="Strength" min={0.2} max={2} step={0.05} value={s.intensity} format={f2} onChange={(intensity) => onChange({ intensity })} />
             <Slider label="Speed" hint="Frames per second." min={6} max={40} step={1} value={s.fps} format={(v) => `${v} fps`} onChange={(fps) => onChange({ fps })} />
             <Slider label="Loop length" min={16} max={96} step={4} value={s.frames} format={(v) => `${v} frames`} onChange={(frames) => onChange({ frames })} />
-            {(movement === 'fly' || extras.includes('trail')) && (
+            {(movements.includes('fly') || extras.includes('trail')) && (
               <Slider label="Direction" hint="0° is right, 90° is up." min={-180} max={180} step={5} value={s.direction} format={(v) => `${v}°`} onChange={(direction) => onChange({ direction })} />
             )}
           </>
-        )}
-      </Section>
+        </Section>
+      )}
 
-      <Section
-        group="motion"
-        title="Background"
-        aside={s.background.length ? <button type="button" className="link-btn" onClick={() => onChange({ background: [] })}>Remove</button> : undefined}
-      >
-        <p className="hint">A live layer behind the emoji that fills the whole preview, like a website hero.</p>
-        <Chips label="Background" options={BACKGROUNDS} value={s.background} onChange={(b) => onChange({ background: toggle(s.background, b) })} />
+      <Section group="motion" title="Background">
+        <p className="hint">A live layer behind the emoji that fills the whole preview, like a website hero. Combine any.</p>
+        <Chips
+          label="Background"
+          options={[NONE, ...BACKGROUNDS]}
+          value={s.background.length ? s.background : ['none']}
+          onChange={(b) => onChange({ background: pick(s.background, b, true) })}
+        />
         {s.background.length > 0 && (
           <Slider label="Emoji size" min={0.3} max={1.1} step={0.05} value={s.scale} format={(v) => `${Math.round(v * 100)}%`} onChange={(scale) => onChange({ scale })} />
         )}
       </Section>
+      </>
+      )}
     </div>
   );
 }

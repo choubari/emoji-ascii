@@ -225,16 +225,6 @@ test('onLight leaves colors that already read alone', () => {
   assert.equal(art.cells[0]![0]!.color, '#142878');
 });
 
-test('saturation scales how vivid original colors are', () => {
-  const muted = { width: 4, height: 4, data: new Uint8ClampedArray(64).map((_, i) => [200, 120, 100, 255][i % 4]!) };
-  const at = (saturation: number) =>
-    hsl(rasterToAscii(muted, { ...PLAIN, columns: 2, color: 'original', saturation }).cells[0]![0]!.color!).s;
-  assert.ok(at(0) < 0.01, 'grey at 0');
-  assert.ok(Math.abs(at(1) - hsl('#c87864').s) < 0.02, 'unchanged at 1');
-  assert.ok(at(1.5) > at(1) + 0.15, 'punchier above 1');
-  assert.throws(() => rasterToAscii(muted, { saturation: -1 }), /saturation/);
-});
-
 test('quadrants pack 2x2 blocks per character', () => {
   const top = rasterToAscii(shape(16, 32, (u, v) => v < 0.5), {
     columns: 1,

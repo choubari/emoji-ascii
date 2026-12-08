@@ -266,7 +266,8 @@ button {
   .studio[data-panel='emoji'] .pane-controls,
   .studio[data-panel='code'] .pane-controls,
   .studio[data-panel='style'] [data-group='motion'],
-  .studio[data-panel='motion'] [data-group='style'] {
+  .studio[data-panel='motion'] [data-group='style'],
+  .controls .controls-tabs {
     display: none;
   }
   /* 16px stops iOS from zooming into the field. */
@@ -628,10 +629,36 @@ button {
    Controls
 --------------------------------------------------------------------------- */
 .controls {
-  padding: 6px 0 20px;
+  padding: 0 0 20px;
+}
+/* Style | Animation, like an editor's inspector tabs. Phones use the panel
+   switch under the preview instead. */
+.controls-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 12px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+.controls-tabs.segmented .chip {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+.tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 .section {
-  padding: 14px 18px 18px;
+  padding: 20px 18px 22px;
+}
+.section + .section {
+  border-top: 1px solid var(--hairline);
 }
 .section-head {
   display: flex;
@@ -641,7 +668,7 @@ button {
 }
 .section-head h3 {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -1237,4 +1264,18 @@ input[type='range']::-moz-range-thumb {
 }
 .browser-foot a {
   color: var(--muted);
+}
+
+.stage-stop {
+  gap: 6px;
+  margin-right: 4px;
+}
+@media (max-width: 480px) {
+  /* Room for the stage buttons: the size and frame count are extras. */
+  .stage-meta {
+    display: none;
+  }
+  .stage-bar {
+    justify-content: flex-end;
+  }
 }
