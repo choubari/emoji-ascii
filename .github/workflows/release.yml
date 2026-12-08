@@ -41,7 +41,8 @@ jobs:
           # Trusted publishing needs Node 22.14+ and npm 11.5.1+.
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+          # No registry-url: it writes an .npmrc that expects a token, and
+          # npm then tries that (missing) token instead of trusted publishing.
       - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
