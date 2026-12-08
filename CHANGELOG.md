@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-08
+
+### Features
+- readable emoji on light pages, studio tabs and a stop button (#11)
+
 ## 0.2.0 — 2026-12-04
 
 A rebuilt engine, animation, and a studio.

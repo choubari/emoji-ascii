@@ -1,6 +1,6 @@
 {
   "name": "emoji-ascii",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn emoji into high-quality ASCII art and animations. Zero dependencies; works in any framework, in Node and in the terminal.",
   "keywords": [
     "emoji",
