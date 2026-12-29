@@ -64,7 +64,8 @@ Node.js not found. A misspelled option name raises `TypeError`.
 
 ## Which CLI runs
 
-`npx emoji-ascii-cli@0.3` by default. To use another build, set
+By default, `npx` runs the CLI release line that matches this package
+(`emoji-ascii-cli@0.4` for version 0.4.x). To use another build, set
 `EMOJI_ASCII_CLI` to a full command, for example
 `EMOJI_ASCII_CLI="node /path/to/emoji-ascii-cli/dist/cli.js"`.
 
