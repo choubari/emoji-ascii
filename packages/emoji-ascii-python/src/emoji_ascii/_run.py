@@ -9,7 +9,7 @@ import subprocess
 from typing import List, Optional
 
 #: The CLI release line this package is written for. npx takes the newest 0.3.x.
-CLI_VERSION = "0.3"
+CLI_VERSION = "0.4"
 
 
 class EmojiAsciiError(Exception):

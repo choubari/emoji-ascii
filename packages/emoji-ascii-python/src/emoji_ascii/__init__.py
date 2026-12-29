@@ -26,7 +26,7 @@ __all__ = [
     "emoji_to_animation",
     "emoji_to_ascii",
 ]
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 # Python keyword -> CLI flag. Booleans are switches.
 _OPTIONS = {

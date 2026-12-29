@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "emoji-ascii"
-version = "0.3.0"
+version = "0.4.0"
 description = "Turn emoji into high-quality ASCII art and animations, from Python. Runs the emoji-ascii CLI (needs Node.js 20+)."
 readme = "README.md"
 license = "MIT"

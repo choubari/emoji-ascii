@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-29
+
+### Features
+- Python package that runs the CLI (#13)
+
+### Fixes
+- keep art inside its box when the browser enforces a minimum font size (#12)
+
 ## 0.3.0 — 2026-12-08
 
 ### Features
