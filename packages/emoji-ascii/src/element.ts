@@ -1,6 +1,7 @@
 import { animateRaster, EFFECTS, type AnimationOptions, type Effect } from './animate.js';
 import { rasterToAscii } from './ascii.js';
 import { EmojiAsciiError } from './emoji.js';
+import { fitAscii } from './fit.js';
 import { loadEmoji } from './load.js';
 import { playAscii, type Player } from './player.js';
 import { toHtml } from './render.js';
@@ -37,15 +38,7 @@ const STYLE = `
 :host { display: block; color: inherit; overflow: hidden; }
 :host([hidden]) { display: none; }
 .box { position: relative; width: 100%; height: 100%; }
-pre {
-  margin: 0;
-  font-family: var(--emoji-ascii-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-  /* A line two glyphs tall: the exact 1:2 cell the art is drawn for, in any
-     monospace font. A different line height would stretch the art. */
-  line-height: 2ch;
-  white-space: pre;
-  letter-spacing: 0;
-}
+pre { font-family: var(--emoji-ascii-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); }
 .box.scene { font-family: var(--emoji-ascii-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: var(--emoji-ascii-font-size, 10px); line-height: 2ch; }
 .fallback { font: inherit; opacity: .7; }`;
 
@@ -56,7 +49,8 @@ const words = (value: string | null) => (value ?? '').split(/[\s,]+/).filter(Boo
  * framework, or none. Every option is an attribute of the same name;
  * `effect` and `background` take space-separated lists.
  *
- * Without `background`, the art is sized to the element's width. With it, the
+ * Without `background`, the art fits the element's width, and its height when
+ * it has one. With it, the
  * element becomes a live scene that fills its own box — give it a height.
  *
  * Fires `render` when drawn and `error` (detail: an `EmojiAsciiError`) when
@@ -70,10 +64,10 @@ export class EmojiAsciiElement extends Base {
 
   private box: HTMLDivElement;
   private pre: HTMLPreElement | null = null;
+  private frame: HTMLDivElement | null = null;
+  private unfit: (() => void) | null = null;
   private player: Player | null = null;
   private scene: Scene | null = null;
-  private resize: ResizeObserver | null = null;
-  private columns = 64;
   private token = 0;
   private queued = false;
 
@@ -90,18 +84,10 @@ export class EmojiAsciiElement extends Base {
 
   connectedCallback() {
     if (!this.hasAttribute('role')) this.setAttribute('role', 'img');
-    this.resize = new ResizeObserver(() => this.fit());
-    this.resize.observe(this);
-    // A web font may swap in after the first fit, with a different advance.
-    document.fonts?.ready.then(() => {
-      this.advance = 0;
-      this.fit();
-    });
     this.schedule();
   }
 
   disconnectedCallback() {
-    this.resize?.disconnect();
     this.teardown();
   }
 
@@ -122,26 +108,10 @@ export class EmojiAsciiElement extends Base {
   private teardown() {
     this.player?.destroy();
     this.player = null;
+    this.unfit?.();
+    this.unfit = null;
     this.scene?.destroy();
     this.scene = null;
-  }
-
-  /** Glyph advance as a fraction of the font size, measured in the real font. */
-  private advance = 0;
-
-  private fit() {
-    const width = this.clientWidth;
-    if (!width || !this.pre) return;
-    if (!this.advance) {
-      const probe = document.createElement('span');
-      probe.textContent = '0'.repeat(50);
-      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-size:100px';
-      this.pre.append(probe);
-      this.advance = probe.getBoundingClientRect().width / 50 / 100 || 0.6;
-      probe.remove();
-    }
-    // Exactly `columns` glyphs across the element's width.
-    this.pre.style.fontSize = `${width / (this.columns * this.advance)}px`;
   }
 
   private options(): AnimationOptions {
@@ -219,6 +189,7 @@ export class EmojiAsciiElement extends Base {
         } else {
           this.teardown();
           this.pre = null;
+          this.frame = null;
           this.box.className = 'box scene';
           this.box.replaceChildren();
           this.scene = await mountEmojiScene(this.box, sceneOptions);
@@ -243,21 +214,24 @@ export class EmojiAsciiElement extends Base {
     if (token !== this.token) return;
 
     this.teardown();
-    if (!this.pre) {
+    if (!this.pre || !this.frame) {
       this.pre = document.createElement('pre');
       this.pre.setAttribute('aria-hidden', 'true');
       this.pre.setAttribute('part', 'art');
+      this.frame = document.createElement('div');
+      this.frame.append(this.pre);
     }
     this.box.className = 'box';
-    this.box.replaceChildren(this.pre);
-    this.columns = options.columns ?? 64;
-    this.fit();
+    this.box.replaceChildren(this.frame);
 
     const effects = this.effects();
     if (effects.length) {
-      this.player = playAscii(this.pre, animateRaster(raster, { ...options, effect: effects }));
+      const animation = animateRaster(raster, { ...options, effect: effects });
+      this.unfit = fitAscii(this.pre, animation);
+      this.player = playAscii(this.pre, animation);
     } else {
       const art = rasterToAscii(raster, options);
+      this.unfit = fitAscii(this.pre, art);
       if (options.color === 'original') this.pre.innerHTML = toHtml(art);
       else this.pre.textContent = art.text;
     }

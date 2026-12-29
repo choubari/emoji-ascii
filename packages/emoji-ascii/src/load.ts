@@ -8,6 +8,7 @@ export interface LoadOptions {
   /**
    * Edge of the square the emoji is drawn into, in pixels. It only needs to
    * comfortably exceed `columns * 4`; past that, extra pixels are averaged away.
+   * This is the source resolution, not the size the art shows at on a page.
    * @default 512
    */
   size?: number;

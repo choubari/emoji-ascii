@@ -13,6 +13,13 @@ It has no artwork yet — almost always because it is newer than the pinned
 (and the studio's button) opens a prefilled GitHub issue. Nothing is listed by
 hand, so once artwork exists it works without code changes.
 
+## How big does the art show?
+
+As big as its container: the components and `<emoji-ascii>` fit the art to
+their wrapper's width, and its height if it has one. `columns` sets how many
+characters across (the detail), and `size` the source image's resolution;
+neither sets the size on the page.
+
 ## Why does my art look stretched?
 
 The art is computed for character cells exactly twice as tall as they are

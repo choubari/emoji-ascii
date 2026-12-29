@@ -131,8 +131,8 @@ function vanilla(s: Studio): Snippet {
   }
   const animated = isAnimated(s);
   const code = animated
-    ? `import { emojiToAnimation } from 'emoji-ascii';\nimport { playAscii } from 'emoji-ascii/browser';\n\nconst animation = await emojiToAnimation('${s.emoji}', ${objectLiteral(opts, '')});\n\n// Any element works; a <pre> with line-height: 1.2 is ideal.\nplayAscii(document.querySelector('#art'), animation);`
-    : `import { emojiToAscii, toHtml } from 'emoji-ascii';\n\nconst art = await emojiToAscii('${s.emoji}', ${objectLiteral(opts, '')});\n\n// art.text is plain text; toHtml(art) keeps the colors.\ndocument.querySelector('#art').innerHTML = toHtml(art);`;
+    ? `import { emojiToAnimation } from 'emoji-ascii';\nimport { fitAscii, playAscii } from 'emoji-ascii/browser';\n\nconst animation = await emojiToAnimation('${s.emoji}', ${objectLiteral(opts, '')});\n\n// A <pre> is ideal. fitAscii sizes it to its parent.\nconst pre = document.querySelector('#art');\nfitAscii(pre, animation);\nplayAscii(pre, animation);`
+    : `import { emojiToAscii, toHtml } from 'emoji-ascii';\nimport { fitAscii } from 'emoji-ascii/browser';\n\nconst art = await emojiToAscii('${s.emoji}', ${objectLiteral(opts, '')});\n\n// art.text is plain text; toHtml(art) keeps the colors.\nconst pre = document.querySelector('#art');\npre.innerHTML = toHtml(art);\nfitAscii(pre, art); // sizes it to its parent`;
   return { id: 'js', label: 'JavaScript', install: 'npm i emoji-ascii', code };
 }
 

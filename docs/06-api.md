@@ -79,6 +79,14 @@ give the artwork's address. `emojiRequestUrl(emoji)` builds the request link.
 
 See [playing frames](./04-animation.md#playing-frames).
 
+### `fitAscii(element, { columns, rows }) → stop()`
+
+Fits the art in `element` to its parent: the parent's width, and its height
+when it has one. Draws at a normal font size and scales with a CSS transform,
+so a minimum font size cannot enlarge it. The components and `<emoji-ascii>`
+already do this. `asciiFrameStyle(grid)` and `asciiTextStyle(grid)` are the
+styles it applies, for server-rendered markup.
+
 ### `mountEmojiScene(container, options) → Promise<Scene>`
 
 See [Scenes](./05-scenes.md). `scene.update(patch)`, `scene.destroy()`.

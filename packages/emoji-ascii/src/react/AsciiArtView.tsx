@@ -1,11 +1,12 @@
 import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import type { AsciiArt, Cell } from '../index.js';
+import { AsciiFrame, MONO } from './AsciiFrame.js';
 
 export interface AsciiArtViewProps {
   art: AsciiArt;
   /**
-   * Size the text so the art spans its container's width, instead of using a
-   * fixed font size. The wrapper becomes the query container.
+   * Fit the art to the wrapper: its width, and its height when it has one.
+   * Off, the text uses `fontSize` instead.
    * @default true
    */
   fluid?: boolean;
@@ -28,8 +29,6 @@ function runs(row: Cell[]): { text: string; color?: string }[] {
   return out;
 }
 
-const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-
 /**
  * Render an already-converted `AsciiArt`. Use this for art baked at build time;
  * use `EmojiAscii` to convert in the browser.
@@ -43,40 +42,33 @@ export function AsciiArtView({
   'aria-label': ariaLabel,
 }: AsciiArtViewProps): ReactNode {
   const colored = art.cells.some((row) => row.some((cell) => cell.color));
+  const { columns, rows } = art;
+
+  const content = colored
+    ? art.cells.map((row, y) => (
+        <Fragment key={y}>
+          {runs(row).map((run, i) => (
+            <span key={i} style={run.color ? { color: run.color } : undefined}>
+              {run.text}
+            </span>
+          ))}
+          {'\n'}
+        </Fragment>
+      ))
+    : art.text;
+  const label = ariaLabel ?? `ASCII art, ${columns} by ${rows} characters`;
 
   return (
-    // The query container has to be an ancestor: `cqw` on the element that
-    // declares `container-type` would resolve against *its* container, not itself.
-    <div className={className} style={{ containerType: fluid ? 'inline-size' : undefined, ...style }}>
-      <pre
-        role="img"
-        aria-label={ariaLabel ?? `ASCII art, ${art.columns} by ${art.rows} characters`}
-        style={{
-          fontFamily: MONO,
-          // A monospace glyph is ~0.6em wide, so this makes `columns`
-          // characters span exactly the container width.
-          fontSize: fluid ? `calc(100cqw / ${art.columns} / 0.6)` : fontSize,
-          // The art is drawn for cells twice as tall as wide (`charAspect:
-          // 0.5`). `ch` is one glyph's advance in this font, so a 2ch line
-          // gives that exact cell in any monospace font: never stretched.
-          lineHeight: '2ch',
-          margin: 0,
-          whiteSpace: 'pre',
-        }}
-      >
-        {colored
-          ? art.cells.map((row, y) => (
-              <Fragment key={y}>
-                {runs(row).map((run, i) => (
-                  <span key={i} style={run.color ? { color: run.color } : undefined}>
-                    {run.text}
-                  </span>
-                ))}
-                {'\n'}
-              </Fragment>
-            ))
-          : art.text}
-      </pre>
+    <div className={className} style={style}>
+      {fluid ? (
+        <AsciiFrame columns={columns} rows={rows} label={label}>
+          {content}
+        </AsciiFrame>
+      ) : (
+        <pre role="img" aria-label={label} style={{ fontFamily: MONO, fontSize, lineHeight: '2ch', margin: 0, whiteSpace: 'pre' }}>
+          {content}
+        </pre>
+      )}
     </div>
   );
 }
