@@ -9,6 +9,8 @@ One package, four entry points. Pick the one that matches where your code runs.
 | `emoji-ascii/react` | React components and a hook. | React 18+ |
 | `emoji-ascii/browser` | `playAscii` and `mountEmojiScene`. | a browser |
 
+From Python, see [Python](./08-python.md).
+
 ## Plain HTML, Vue, Svelte, Astro, Angular
 
 The web component works anywhere HTML does.
@@ -101,7 +103,7 @@ playAscii(document.querySelector('#flag'), animation);
 ```
 
 Give the element `font-family: monospace; line-height: 2ch; white-space: pre`
-— a `<pre>` is ideal. See [the line height note](./09-faq.md#why-does-my-art-look-stretched).
+— a `<pre>` is ideal. See [the line height note](./10-faq.md#why-does-my-art-look-stretched).
 
 ## Node scripts
 

@@ -2,9 +2,9 @@
 
 # emoji-ascii
 
-**Turn any emoji into ASCII art — still or animated — in any framework, in Node, or in your terminal.**
+**Turn any emoji into ASCII art — still or animated — in any framework, in Node, in Python, or in your terminal.**
 
-[Studio](https://ascii.choubari.com) · [Docs](https://ascii.choubari.com/docs) · [npm](https://www.npmjs.com/package/emoji-ascii) · [Request an emoji](https://github.com/choubari/emoji-ascii/issues/new?template=emoji-request.yml)
+[Studio](https://ascii.choubari.com) · [Docs](https://ascii.choubari.com/docs) · [npm](https://www.npmjs.com/package/emoji-ascii) · [PyPI](https://pypi.org/project/emoji-ascii/) · [Request an emoji](https://github.com/choubari/emoji-ascii/issues/new?template=emoji-request.yml)
 
 </div>
 
@@ -35,7 +35,7 @@ More in the [gallery](https://ascii.choubari.com/gallery) — every one is a sin
 
 - **Looks hand-drawn.** Glyphs are matched to the emoji's contours (`/ \ | _ ( )`), outlines are traced on color as well as brightness, and flat emoji get depth.
 - **Animates.** Fifteen looping effects — `fly`, `trail`, `wave`, `spin`, `pulse`, `glitch`… — plus live hero *scenes* with starfields and cursor ripples.
-- **Runs anywhere.** A web component for plain HTML, Vue, Svelte and friends; React components; server rendering in Next.js; a CLI.
+- **Runs anywhere.** A web component for plain HTML, Vue, Svelte and friends; React components; server rendering in Next.js; a CLI; a [Python package](https://ascii.choubari.com/docs/python).
 - **Zero dependencies.** Node rendering uses the optional `@resvg/resvg-js`.
 - **Emoji only, on purpose.** Every emoji is drawn from the same pinned Twemoji artwork, so the result is identical everywhere. Photos, text and SVG files are out of scope.
 

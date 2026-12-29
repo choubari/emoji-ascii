@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "emoji-ascii"
+version = "0.3.0"
+description = "Turn emoji into high-quality ASCII art and animations, from Python. Runs the emoji-ascii CLI (needs Node.js 20+)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kawtar Choubari" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["emoji", "ascii", "ascii-art", "ascii-animation", "text-art", "terminal"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Terminals",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://ascii.choubari.com"
+Documentation = "https://ascii.choubari.com/docs/python"
+Source = "https://github.com/choubari/emoji-ascii/tree/main/packages/emoji-ascii-python"
+Issues = "https://github.com/choubari/emoji-ascii/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/emoji_ascii"]

@@ -13,3 +13,7 @@ apps/web/public/llms-full.txt
 next-env.d.ts
 # npm pack output
 *.tgz
+# Python
+__pycache__/
+*.egg-info/
+.venv/
