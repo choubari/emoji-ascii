@@ -21,6 +21,7 @@ A pnpm monorepo:
 pnpm install
 pnpm build                               # required before tests: tests import dist/
 pnpm test                                # node:test unit tests
+pnpm --filter emoji-ascii test:browser   # art fits its box under a minimum font size (needs Chrome)
 pnpm typecheck
 (cd packages/emoji-ascii-python && EMOJI_ASCII_CLI="node ../emoji-ascii-cli/dist/cli.js" PYTHONPATH=src python3 -m unittest discover -s tests)   # Python package
 node scripts/crash-test.mjs --only flags # quick end-to-end check (~2 min, needs network)
