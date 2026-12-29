@@ -6,10 +6,11 @@
  *   node scripts/release.mjs patch|minor|major
  *
  * 1. Computes the version from the latest `v*` tag.
- * 2. Sets it in both package.json files and adds a CHANGELOG.md section built
+ * 2. Sets it in every package (scripts/release-version.mjs) and adds a CHANGELOG.md section built
  *    from the commit messages since that tag (Conventional Commits).
  * 3. Publishes both packages to npm (scripts/release-publish.mjs).
  * 4. Commits, tags `vX.Y.Z`, pushes, and creates the GitHub release.
+ * 5. The workflow's next job publishes the Python package from that tag.
  *
  * Expects the packages to be built and tested already.
  */
@@ -54,9 +55,19 @@ run('node', ['scripts/release-version.mjs', version]);
 
 run('node', ['scripts/release-publish.mjs']);
 
-run('git', ['add', 'CHANGELOG.md', 'packages/emoji-ascii/package.json', 'packages/emoji-ascii-cli/package.json']);
+run('git', [
+  'add',
+  'CHANGELOG.md',
+  'packages/emoji-ascii/package.json',
+  'packages/emoji-ascii-cli/package.json',
+  'packages/emoji-ascii-python/pyproject.toml',
+  'packages/emoji-ascii-python/src/emoji_ascii/__init__.py',
+  'packages/emoji-ascii-python/src/emoji_ascii/_run.py',
+]);
 run('git', ['commit', '-m', `chore(release): ${version}`]);
 run('git', ['tag', tag]);
 run('git', ['push', 'origin', 'HEAD', tag]);
 run('gh', ['release', 'create', tag, '--title', tag, '--notes', body]);
+// The PyPI job publishes from this tag.
+if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\n`, { flag: 'a' });
 console.log(`Released ${version}`);

@@ -4,12 +4,15 @@ name: Release
 #   patch  0.2.0 -> 0.2.1   (fixes)
 #   minor  0.2.0 -> 0.3.0   (new features)
 #   major  0.2.0 -> 1.0.0   (breaking changes)
-# The workflow builds and tests, sets the version of both packages, adds a
+# The workflow builds and tests, sets the version of every package, adds a
 # CHANGELOG.md section from the commit messages, publishes to npm, tags
-# vX.Y.Z and creates the GitHub release. See scripts/release.mjs.
+# vX.Y.Z and creates the GitHub release (scripts/release.mjs). A second job
+# then publishes the Python package to PyPI from that tag.
 #
-# npm publishing uses trusted publishing (OIDC): no token. Each package lists
-# this repository and `release.yml` as its trusted publisher on npmjs.com.
+# Both registries use trusted publishing (OIDC): no tokens. Each npm package
+# lists this repository and `release.yml` as its trusted publisher on
+# npmjs.com; on pypi.org the `emoji-ascii` project does the same, with the
+# environment `pypi`. If the PyPI job fails, re-run just that job.
 on:
   workflow_dispatch:
     inputs:
@@ -31,6 +34,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,9 +52,36 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm test
+      - name: Test the Python package against this build
+        working-directory: packages/emoji-ascii-python
+        run: python3 -m unittest discover -s tests
+        env:
+          EMOJI_ASCII_CLI: node ../emoji-ascii-cli/dist/cli.js
+          PYTHONPATH: src
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - run: node scripts/release.mjs ${{ inputs.bump }}
+      - id: release
+        run: node scripts/release.mjs ${{ inputs.bump }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  pypi:
+    needs: release
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: astral-sh/setup-uv@v7
+      - run: uv build --out-dir dist
+        working-directory: packages/emoji-ascii-python
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/emoji-ascii-python/dist
+          # A re-run after a partial upload must not fail.
+          skip-existing: true

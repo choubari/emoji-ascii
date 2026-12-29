@@ -43,6 +43,8 @@ playAscii(document.querySelector('pre')!, await emojiToAnimation('🪙', { effec
 In Node (scripts, Next.js server components), also install the optional
 renderer: `npm i @resvg/resvg-js`.
 
+From Python: `pip install emoji-ascii` ([docs](https://ascii.choubari.com/docs/python)).
+
 ## Emoji only
 
 Only emoji are supported — not text, photos or SVG. Emoji without artwork yet

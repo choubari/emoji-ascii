@@ -9,6 +9,8 @@ One package, four entry points. Pick the one that matches where your code runs.
 | `emoji-ascii/react` | React components and a hook. | React 18+ |
 | `emoji-ascii/browser` | `playAscii`, `fitAscii` and `mountEmojiScene`. | a browser |
 
+From Python, see [Python](./08-python.md).
+
 ## Plain HTML, Vue, Svelte, Astro, Angular
 
 The web component works anywhere HTML does.
@@ -116,7 +118,7 @@ fitAscii(pre, animation); // anything with `columns` and `rows`
 It draws the text at a normal font size and scales it to the parent's width,
 and its height if the parent has one. Otherwise set `line-height: 2ch;
 white-space: pre` yourself and pick a font size. See
-[the line height note](./09-faq.md#why-does-my-art-look-stretched).
+[the line height note](./10-faq.md#why-does-my-art-look-stretched).
 
 ## Node scripts
 
