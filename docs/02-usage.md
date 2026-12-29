@@ -7,7 +7,7 @@ One package, four entry points. Pick the one that matches where your code runs.
 | `emoji-ascii` | `emojiToAscii`, `emojiToAnimation`, output helpers. | nothing (Node needs `@resvg/resvg-js`) |
 | `emoji-ascii/element` | The `<emoji-ascii>` web component. | a browser |
 | `emoji-ascii/react` | React components and a hook. | React 18+ |
-| `emoji-ascii/browser` | `playAscii` and `mountEmojiScene`. | a browser |
+| `emoji-ascii/browser` | `playAscii`, `fitAscii` and `mountEmojiScene`. | a browser |
 
 ## Plain HTML, Vue, Svelte, Astro, Angular
 
@@ -25,8 +25,8 @@ Every [option](./03-options.md) is an attribute, in kebab-case:
 `on-light`, `alpha-threshold`, `char-aspect`. Lists (`effect`,
 `background`) are space-separated. Boolean attributes (`invert`,
 `on-light`, `normalize`) are on when present; write `normalize="false"` to
-turn one off. The art scales to the
-element's width, pauses while scrolled off-screen, and shows a still frame to
+turn one off. The art fits the element's width, and its height too if you
+give it one. It pauses while scrolled off-screen, and shows a still frame to
 visitors who prefer reduced motion.
 
 Events: `render` when drawn, `error` (with an `EmojiAsciiError` as `detail`)
@@ -42,6 +42,10 @@ import { EmojiAscii, EmojiAsciiAnimation, EmojiAsciiScene } from 'emoji-ascii/re
 <EmojiAsciiAnimation emoji="🪙" effect="spin" style={{ width: 420 }} />
 <EmojiAsciiScene emoji="🚀" effect={['fly', 'trail']} background={['stars', 'ripple']} style={{ height: 360 }} />
 ```
+
+The art fits the wrapper's width, and its height too if you give it one
+(`fluid`, on by default; turn it off to use a fixed `fontSize`). It keeps that
+size on phones that enforce a minimum font size.
 
 These render nothing on the server and draw in the browser. To have the art
 in the server HTML instead, use the Next.js pattern below.
@@ -100,8 +104,19 @@ const animation = await emojiToAnimation('🇲🇦', { effect: 'wave', color: 'o
 playAscii(document.querySelector('#flag'), animation);
 ```
 
-Give the element `font-family: monospace; line-height: 2ch; white-space: pre`
-— a `<pre>` is ideal. See [the line height note](./09-faq.md#why-does-my-art-look-stretched).
+Give the element `font-family: monospace` — a `<pre>` is ideal. To fit it to
+its parent, call `fitAscii`:
+
+```ts
+import { fitAscii } from 'emoji-ascii/browser';
+
+fitAscii(pre, animation); // anything with `columns` and `rows`
+```
+
+It draws the text at a normal font size and scales it to the parent's width,
+and its height if the parent has one. Otherwise set `line-height: 2ch;
+white-space: pre` yourself and pick a font size. See
+[the line height note](./09-faq.md#why-does-my-art-look-stretched).
 
 ## Node scripts
 

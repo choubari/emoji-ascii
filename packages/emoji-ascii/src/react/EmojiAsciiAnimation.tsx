@@ -5,18 +5,17 @@ import { animateRaster, type AnimationOptions } from '../animate.js';
 import { loadEmoji, type LoadOptions } from '../load.js';
 import { playAscii, type PlayerOptions } from '../player.js';
 import type { Raster } from '../types.js';
+import { AsciiFrame, MONO } from './AsciiFrame.js';
 
 export interface EmojiAsciiAnimationProps extends AnimationOptions, LoadOptions, PlayerOptions {
   emoji: string;
-  /** Size the text so the art spans its container's width. @default true */
+  /** Fit the art to the wrapper: its width, and its height when it has one. @default true */
   fluid?: boolean;
   fontSize?: string;
   className?: string;
   style?: CSSProperties;
   fallback?: ReactNode;
 }
-
-const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 /**
  * A looping ASCII animation of an emoji. Frames are computed once per option
@@ -67,24 +66,27 @@ export function EmojiAsciiAnimation({
     if (!anim || !pre.current) return;
     const player = playAscii(pre.current, anim, { loop, autoplay, respectReducedMotion, pauseOffscreen });
     return () => player.destroy();
-  }, [anim, loop, autoplay, respectReducedMotion, pauseOffscreen]);
+    // `fluid` swaps the <pre>, so the player has to follow it.
+  }, [anim, loop, autoplay, respectReducedMotion, pauseOffscreen, fluid]);
+
+  const columns = anim?.columns ?? 0;
+  const rows = anim?.rows ?? 0;
 
   if (!anim) return <>{fallback}</>;
+  const label = `${emoji} as animated ASCII art`;
   return (
-    <div className={className} style={{ containerType: fluid ? 'inline-size' : undefined, ...style }}>
-      <pre
-        ref={pre}
-        role="img"
-        aria-label={`${emoji} as animated ASCII art`}
-        style={{
-          fontFamily: MONO,
-          fontSize: fluid ? `calc(100cqw / ${anim.columns} / 0.6)` : fontSize,
+    <div className={className} style={style}>
+      {fluid ? (
+        <AsciiFrame columns={columns} rows={rows} label={label} preRef={pre} />
+      ) : (
+        <pre
+          ref={pre}
+          role="img"
+          aria-label={label}
           // A line two glyphs tall: an exact 1:2 cell in any monospace font.
-          lineHeight: '2ch',
-          margin: 0,
-          whiteSpace: 'pre',
-        }}
-      />
+          style={{ fontFamily: MONO, fontSize, lineHeight: '2ch', margin: 0, whiteSpace: 'pre' }}
+        />
+      )}
     </div>
   );
 }

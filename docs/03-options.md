@@ -56,7 +56,7 @@ Every entry point takes the same options. All are optional.
 
 | Option | Default | |
 | --- | --- | --- |
-| `size` | `512` | Pixels the emoji is drawn at before conversion. Needs to exceed `columns × 4`. |
+| `size` | `512` | Pixels the emoji is drawn at before conversion: the source resolution, not how big the art shows on the page (that is the container's size). Needs to exceed `columns × 4`. |
 | `source` | `'twemoji'` | `'system'` draws with the visitor's own emoji font (browsers only; varies by OS). |
 | `resolveUrl` | — | `(emoji) => url` to serve the artwork from your own host. |
 | `fetch` | global `fetch` | A custom fetch, e.g. with caching. |
